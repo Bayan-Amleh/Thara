@@ -1,53 +1,31 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer components {
-  .container-page {
-    @apply mx-auto w-full max-w-page px-4 md:px-8;
+  .nav-link {
+    @apply relative py-1 text-thara-cream/85 transition-colors hover:text-thara-gold;
   }
+  .nav-link.is-active {
+    @apply text-thara-cream font-medium;
+  }
+  .nav-link.is-active::after {
+    content: "";
+    @apply absolute bottom-0 left-0 h-[1.5px] w-full bg-thara-gold;
+  }
+  @layer base {
+  body {
+    @apply bg-thara-dark text-thara-cream font-sans overflow-x-hidden;
+  }
+}
 
-  .section {
-    @apply py-12 md:py-16;
+@layer components {
+  .hero-container {
+    @apply relative flex min-h-[calc(100vh-72px)] w-full items-center bg-cover bg-center bg-no-repeat;
+    background-image: url("/assets/images/hero.jpg");
   }
-
-  .h1 {
-    @apply font-display text-h1 font-bold;
+  .hero-scrim {
+    background: radial-gradient(circle at 25% 50%, rgba(20, 22, 16, 0.72) 0%, rgba(20, 22, 16, 0.45) 45%, rgba(20, 22, 16, 0) 75%);
   }
-
-  .h2 {
-    @apply font-display text-h2 font-semibold;
-  }
-
-  .h3 {
-    @apply font-display text-h3 font-semibold;
-  }
-
-  .text-muted {
-    @apply text-ink-soft;
-  }
-
-  .text-small {
-    @apply text-sm;
-  }
-
-  .btn-primary {
-    @apply inline-flex items-center justify-center rounded-btn
-    bg-forest px-6 py-3 text-white transition hover:bg-forest-dark;
-  }
-
-  .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-btn
-    bg-gold px-6 py-3 text-white transition hover:bg-gold-dark;
-  }
-
-  .btn-outline {
-    @apply inline-flex items-center justify-center rounded-btn
-    border border-forest px-6 py-3 text-forest transition hover:bg-forest hover:text-white;
-  }
-
-  .card {
-    @apply rounded-card bg-cream-card p-5 shadow-card;
-  }
+}
 }
