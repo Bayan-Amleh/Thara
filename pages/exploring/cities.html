@@ -8,16 +8,472 @@
   <link rel="stylesheet" href="../../css/output.css">
 
   <title>Thara</title>
+
+  <style>
+    /* =====================================================
+       1) THE SCENE: image keeps its real proportions, so the
+          doors and the hotspots always stay together.
+       ===================================================== */
+    #scene {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 72px);   /* 72px = header height */
+      overflow: hidden;
+      background: #1C1F17;
+    }
+
+    .stage {
+      position: relative;
+      /* never taller than the screen; --ratio is filled by JS from the image itself */
+      width: min(100%, calc((100vh - 72px) * var(--ratio, 1.78)));
+      transition: transform 1s cubic-bezier(.7, 0, .3, 1);
+    }
+
+    .stage img { display: block; width: 100%; height: auto; user-select: none; }
+
+    /* hide the normal cursor only where the key replaces it */
+    @media (hover: hover) and (pointer: fine) {
+      .stage, .stage .door { cursor: none; }
+    }
+
+    /* =====================================================
+       2) THE DOORS (hotspots)
+          Edit the numbers in the HTML, not here:
+          --l left, --t top, --w width, --h height (all in %)
+       ===================================================== */
+    .door {
+      position: absolute;
+      left: calc(var(--l) * 1%);
+      top: calc(var(--t) * 1%);
+      width: calc(var(--w) * 1%);
+      height: calc(var(--h) * 1%);
+      z-index: 10;
+      border-radius: 9999px 9999px 0 0;     /* arch, same as rounded-t-full */
+      perspective: 900px;                    /* needed for the 3D swing */
+      outline: none;
+    }
+
+    /* your original hover glow */
+    .glow {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      transition: background-color .3s, box-shadow .3s, opacity .3s;
+    }
+    .door:hover .glow,
+    .door:focus-visible .glow {
+      background-color: rgba(201, 153, 63, .2);
+      box-shadow: 0 0 12px 3px rgba(150, 120, 63, .5);
+    }
+
+    /* =====================================================
+       3) THE KEYHOLE
+       ===================================================== */
+    .keyhole {
+      position: absolute;
+      left: var(--kx, 50%);
+      top: var(--ky, 62%);
+      width: clamp(11px, 1.1vw, 22px);
+      height: auto;
+      transform: translate(-50%, -50%);
+      opacity: .4;                 /* quiet hint when nothing is hovered */
+      pointer-events: none;
+      transition: opacity .3s, filter .3s;
+    }
+    .door:hover .keyhole,
+    .door:focus-visible .keyhole {
+      opacity: 1;
+      filter: drop-shadow(0 0 6px rgba(255, 214, 120, .9));
+    }
+
+    /* =====================================================
+       4) OPENING: a copy of the door that swings,
+          and warm light behind it
+       ===================================================== */
+    .behind,
+    .leaf {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px 9999px 0 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .behind {
+      background: radial-gradient(ellipse at 50% 72%, #FFE2A0 0%, #E3A94A 32%, #7A4A14 72%, #2A1707 100%);
+      transition: opacity .15s;
+    }
+
+    /* the copy shows exactly the part of doors.jpg that sits under this door */
+    .leaf {
+      background-image: url('./doors.jpg');
+      background-repeat: no-repeat;
+      background-size: calc(10000% / var(--w)) calc(10000% / var(--h));
+      background-position: calc(var(--l) / (100 - var(--w)) * 100%) calc(var(--t) / (100 - var(--h)) * 100%);
+      transition: transform 1s cubic-bezier(.5, 0, .2, 1), filter 1s;
+    }
+    .leaf-left  { transform-origin: left center; }
+    .leaf-right { transform-origin: right center; }
+
+    /* double door = two halves, each hinged on its outer edge */
+    .leaf.half.leaf-left  { clip-path: inset(0 50% 0 0); }
+    .leaf.half.leaf-right { clip-path: inset(0 0 0 50%); }
+
+    .door.opening .behind { opacity: 1; }
+    .door.opening .leaf   { opacity: 1; filter: brightness(.75); }
+    .door.opening .leaf-left  { transform: rotateY(72deg); }
+    .door.opening .leaf-right { transform: rotateY(-72deg); }
+    .door.opening .glow,
+    .door.opening .keyhole { opacity: 0; }
+
+    /* =====================================================
+       5) THE KEY
+          Its TIP is the cursor point, so aiming is exact.
+       ===================================================== */
+    #key {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 96px;
+      height: 36px;
+      z-index: 50;
+      pointer-events: none;
+      opacity: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+      transition: opacity .25s;
+      filter: drop-shadow(0 10px 7px rgba(0, 0, 0, .45));   /* key "floats" above the door */
+    }
+    #key.near { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .55)); }  /* close to the door = tight shadow */
+
+    /* =====================================================
+       6) ENTERING THE CITY
+       ===================================================== */
+    #scene.entering .stage { transform: scale(8); }
+    .title { transition: opacity .25s; }
+    #scene.entering .title { opacity: 0; }
+
+    #flash {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 55%, #FFE9B8 0%, #E3A94A 60%, #7A4A14 100%);
+      transition: opacity .35s;
+    }
+    #scene.entering #flash { opacity: 1; transition: opacity .5s .45s; }
+
+    /* =====================================================
+       7) HELPERS
+       ===================================================== */
+    .door:focus-visible { outline: 2px solid #C9993F; outline-offset: 3px; }
+
+    /* open the page with ?debug at the end of the link to calibrate */
+    .debug .door    { outline: 1px dashed red; }
+    .debug .keyhole { opacity: 1; outline: 1px solid cyan; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stage, .leaf, .behind, #flash { transition: none; }
+    }
+  </style>
 </head>
-  <body>
+
+<body>
 
   <div id="header"></div>
 
-  <main class="relative min-h-[calc(100vh-80px)] flex items-center justify-center text-center bg-center  bg-no-repeat "
-      style="background-image: url('./doors.jpg');
-      background-size: 93% 100%;">
-  </main>
-   <script src="../../js/include.js"></script>
-</body>
-</html>
+  <main id="scene">
 
+    <div id="stage" class="stage">
+
+      <img id="bg" src="./doors.jpg" alt="Seven doors of Palestinian cities" draggable="false">
+
+      <!-- title (same classes you had) -->
+      <div class="title absolute top-[3%] md:top-[5%] left-1/2 -translate-x-1/2 z-20">
+        <div class="flex items-center justify-center gap-3.5">
+          <span class="text-[#C9993F] text-3xl">✥</span>
+          <h1 class="font-serif tracking-[0.25em] text-2xl md:text-4xl font-medium uppercase text-thara-dark font-light">
+            THARA
+          </h1>
+        </div>
+        <p class="font-serif italic text-xl md:text-2xl mb-2.5 font-normal text-thara-dark">
+          Seven doors one story
+        </p>
+      </div>
+
+      <!--
+        One line per door.
+        --l --t --w --h : position and size in % of the picture
+        --kx --ky       : (optional) keyhole position inside the door, default 50% / 62%
+        data-type="double"  : two-leaf door (opens from the middle)
+        data-hinge="right"  : hinge on the right (default is left)
+        Replace href="#" with the city page link.
+      -->
+      <a href="#" class="door" aria-label="Open door 1"
+         style="--l:2.7; --t:30; --w:10.8; --h:56"></a>
+
+      <a href="#" class="door" aria-label="Open door 2"
+         style="--l:16.7; --t:30; --w:10.8; --h:56"></a>
+
+      <a href="#" class="door" aria-label="Open door 3"
+         style="--l:28.5; --t:30; --w:10.8; --h:56"></a>
+
+      <a href="#" class="door" data-type="double" aria-label="Open door 4"
+         style="--l:40.3; --t:30; --w:19.4; --h:56"></a>
+
+      <a href="#" class="door" aria-label="Open door 5"
+         style="--l:59.7; --t:30; --w:10.8; --h:56"></a>
+
+      <a href="#" class="door" aria-label="Open door 6"
+         style="--l:72.6; --t:30; --w:10.8; --h:56"></a>
+
+      <a href="#" class="door" data-hinge="right" aria-label="Open door 7"
+         style="--l:86.6; --t:30; --w:10.8; --h:56"></a>
+
+    </div>
+
+    <!-- the key: bow on the left, tip on the right -->
+    <div id="key" aria-hidden="true">
+      <svg viewBox="0 0 96 36" width="96" height="36">
+        <defs>
+          <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F7E2A1" />
+            <stop offset=".5" stop-color="#C9993F" />
+            <stop offset="1" stop-color="#7A5A1F" />
+          </linearGradient>
+        </defs>
+        <circle cx="16" cy="18" r="12.5" fill="none" stroke="url(#brass)" stroke-width="5" />
+        <circle cx="16" cy="18" r="4" fill="url(#brass)" />
+        <g fill="url(#brass)" stroke="#5A3F12" stroke-width=".6">
+          <rect x="29" y="15.5" width="63" height="5" rx="2" />
+          <rect x="31" y="12.5" width="4" height="11" rx="1.5" />
+          <rect x="40" y="13.5" width="3" height="9" rx="1.5" />
+          <path d="M74 20.5h6v9h-6z M83 20.5h5v6h-5z" />
+        </g>
+        <rect x="29" y="16.3" width="63" height="1.1" fill="#fff" opacity=".35" />
+      </svg>
+    </div>
+
+    <div id="flash"></div>
+  </main>
+
+  <script>
+  (() => {
+    const scene = document.getElementById('scene');
+    const stage = document.getElementById('stage');
+    const bg    = document.getElementById('bg');
+    const key   = document.getElementById('key');
+    const doors = [...stage.querySelectorAll('.door')];
+
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (location.search.includes('debug')) scene.classList.add('debug');
+
+    /* ---------- helpers ---------- */
+    const lerp   = (a, b, t) => a + (b - a) * t;
+    const clamp  = (v, a, b) => Math.min(b, Math.max(a, v));
+    const ease   = t => (t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+    const smooth = t => t * t * (3 - 2 * t);
+    const norm   = a => ((a + 540) % 360) - 180;            // angle difference in -180..180
+    const wait   = ms => new Promise(r => setTimeout(r, ms));
+    const tween  = (ms, fn) => new Promise(res => {
+      const t0 = performance.now();
+      (function step(now) {
+        const t = clamp((now - t0) / ms, 0, 1);
+        fn(t);
+        t < 1 ? requestAnimationFrame(step) : res();
+      })(t0);
+    });
+
+    /* ---------- 1) image ratio -> stage width ---------- */
+    const setRatio = () => stage.style.setProperty('--ratio', bg.naturalWidth / bg.naturalHeight);
+    bg.complete ? setRatio() : bg.addEventListener('load', setRatio);
+
+    /* ---------- 2) build keyholes, light and leaves for every door ---------- */
+    const KEYHOLE = `
+      <svg class="keyhole" viewBox="0 0 20 30" aria-hidden="true">
+        <path d="M10 2a7 7 0 0 0-3.2 13.2L4 28h12l-2.8-12.8A7 7 0 0 0 10 2z"
+              fill="#140d07" stroke="#C9993F" stroke-width="1.6"/>
+      </svg>`;
+
+    doors.forEach(door => {
+      const double = door.dataset.type === 'double';
+      const hinge  = door.dataset.hinge === 'right' ? 'right' : 'left';
+      const leaves = double
+        ? '<span class="leaf half leaf-left"></span><span class="leaf half leaf-right"></span>'
+        : `<span class="leaf leaf-${hinge}"></span>`;
+
+      door.innerHTML = '<span class="behind"></span>' + leaves + '<span class="glow"></span>' + KEYHOLE;
+    });
+
+    /* where the key tip must go (center of the round part of the keyhole) */
+    const keyholePoint = door => {
+      const r = door.querySelector('.keyhole').getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height * 0.33 };
+    };
+
+    /* ---------- 3) the key: state ---------- */
+    const REST = -35;            // resting angle (tip up-right, bow down-left)
+    let ks   = 1;                // key size, follows the stage width
+    let push = 1;                // 1 -> 0.88 when the key goes into the lock
+    let mouse = { x: -999, y: -999 };
+    let pos   = { x: -999, y: -999 };
+    let angle = REST;
+    let lastDir = REST;
+    let active = null;           // door under the pointer
+    let visible = false;
+    let busy = false;
+
+    const resize = () => { ks = clamp(stage.offsetWidth / 1400, .7, 1.3); };
+    addEventListener('resize', resize);
+    resize();
+
+    /* TIP of the key = (92, 18) inside the svg, so we shift the key by that amount */
+    const render = () => {
+      key.style.transform =
+        `translate(${pos.x}px, ${pos.y}px) rotate(${angle}deg) scale(${ks * push}) translate(-92px, -18px)`;
+    };
+
+    /* ---------- 4) follow the mouse + magnet toward the keyhole ---------- */
+    function frame() {
+      if (!busy && visible) {
+        let tx = mouse.x, ty = mouse.y;
+        let tilt = clamp((mouse.x - pos.x) * 0.4, -18, 18);   // key leans when you move fast
+        let ta = REST + tilt;
+        let near = false;
+
+        if (active) {
+          const k = keyholePoint(active);
+          const dx = k.x - mouse.x, dy = k.y - mouse.y;
+          const d = Math.hypot(dx, dy);
+          const snap = 110 * ks;
+
+          if (d < snap) {
+            const pull = smooth(1 - d / snap);        // 0 far ... 1 on the keyhole
+            tx += dx * pull;
+            ty += dy * pull;
+            if (d > 12) lastDir = Math.atan2(dy, dx) * 180 / Math.PI;   // direction toward the keyhole
+            ta = REST + norm(lastDir - REST) * pull;   // key turns to aim at the keyhole
+            near = d < 30 * ks;
+          }
+        }
+        key.classList.toggle('near', near);
+
+        pos.x += (tx - pos.x) * 0.22;
+        pos.y += (ty - pos.y) * 0.22;
+        angle += norm(ta - angle) * 0.16;
+      }
+      render();
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    /* ---------- 5) pointer events ---------- */
+    stage.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' || busy) return;
+      mouse.x = e.clientX; mouse.y = e.clientY;
+      if (!visible) {
+        visible = true;
+        pos = { ...mouse };
+        key.style.opacity = 1;
+      }
+    });
+    stage.addEventListener('pointerleave', () => {
+      if (busy) return;
+      visible = false;
+      key.style.opacity = 0;
+    });
+
+    doors.forEach(door => {
+      door.addEventListener('pointerenter', () => { active = door; });
+      door.addEventListener('pointerleave', () => { if (active === door) active = null; });
+
+      /* keyboard: Tab puts the key on the keyhole, Enter opens */
+      door.addEventListener('focus', () => {
+        if (!door.matches(':focus-visible') || busy) return;
+        active = door;
+        mouse = keyholePoint(door);
+        mouse.x -= 40 * ks; mouse.y += 28 * ks;      // rest just next to the hole
+        visible = true;
+        key.style.opacity = 1;
+      });
+      door.addEventListener('blur', () => {
+        if (busy) return;
+        if (active === door) active = null;
+        if (!stage.matches(':hover')) { visible = false; key.style.opacity = 0; }
+      });
+
+      door.addEventListener('click', e => openDoor(e, door));
+    });
+
+    /* ---------- 6) the sequence: insert -> turn -> swing -> enter ---------- */
+    async function openDoor(e, door) {
+      if (busy) { e.preventDefault(); return; }
+      if (reduceMotion) return;                 // normal link, no animation
+      e.preventDefault();
+      busy = true;
+
+      const href = door.getAttribute('href');
+      const k = keyholePoint(door);
+
+      // touch screens: the key was not on screen, so it enters from below-left
+      if (!visible) {
+        pos = { x: k.x - 140 * ks, y: k.y + 90 * ks };
+        angle = REST;
+        key.style.opacity = 1;
+      }
+
+      // a) glide to the keyhole, aiming at it
+      const from = { x: pos.x, y: pos.y, a: angle };
+      const aim = Math.atan2(k.y - from.y, k.x - from.x) * 180 / Math.PI;
+      key.classList.add('near');
+      await tween(380, t => {
+        const p = ease(t);
+        pos.x = lerp(from.x, k.x, p);
+        pos.y = lerp(from.y, k.y, p);
+        angle = from.a + norm(aim - from.a) * p;
+      });
+
+      // b) push in (the key gets a little smaller = goes deeper)
+      await tween(200, t => { push = 1 - 0.12 * ease(t); });
+
+      // c) turn a quarter turn around the tip
+      const a0 = angle;
+      await tween(520, t => { angle = a0 + 90 * ease(t); });
+      /* TODO sound: play the "click" here */
+
+      // d) the door swings open, the key is gone
+      key.style.opacity = 0;
+      door.classList.add('opening');
+      /* TODO sound: play the door creak here */
+      await wait(1000);
+
+      // e) camera goes through the door, then the city page
+      const l = parseFloat(door.style.getPropertyValue('--l'));
+      const t = parseFloat(door.style.getPropertyValue('--t'));
+      const w = parseFloat(door.style.getPropertyValue('--w'));
+      const h = parseFloat(door.style.getPropertyValue('--h'));
+      stage.style.transformOrigin = `${l + w / 2}% ${t + h * 0.6}%`;
+      scene.classList.add('entering');
+      await wait(1000);
+
+      if (href && href !== '#') {
+        location.href = href;
+      } else {
+        // placeholder link: reset the scene so you can test again
+        await wait(500);
+        scene.classList.remove('entering');
+        door.classList.remove('opening');
+        push = 1; angle = REST; busy = false;
+        key.style.opacity = visible ? 1 : 0;
+      }
+    }
+  })();
+  </script>
+
+  <script src="../../js/include.js"></script>
+</body>
+
+</html>
