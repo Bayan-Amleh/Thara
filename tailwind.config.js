@@ -1,5 +1,10 @@
 module.exports = {
-  content: ["./*.html", "./components/**/*.html", "./js/**/*.js"],
+ content: [
+  "./*.html",
+  "./components/**/*.html",
+  "./js/**/*.js",
+  "./pages/**/*.html"
+],
   theme: {
     extend: {
       colors: {
