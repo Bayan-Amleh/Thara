@@ -19,7 +19,6 @@
     <!-- Material Symbols -->
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
 
-    <!-- Original Page Styles -->
     <style>
         html, body {
             margin: 0;
@@ -35,120 +34,19 @@
         }
     </style>
 
-    <!-- Tailwind CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- THARA Theme -->
-    <script>
-        tailwind.config = {
-            darkMode: "class",
-
-            theme: {
-                extend: {
-                    colors: {
-                        "surface": "#fff8f0",
-                        "background": "#fff8f0",
-                        "surface-container": "#f5eddf",
-                        "surface-container-low": "#fbf3e5",
-                        "surface-container-lowest": "#ffffff",
-                        "surface-container-high": "#efe7d9",
-                        "surface-container-highest": "#e9e2d4",
-                        "surface-variant": "#e9e2d4",
-                        "on-surface": "#1e1b13",
-                        "on-surface-variant": "#464741",
-                        "outline": "#777870",
-                        "outline-variant": "#c7c7be",
-                        "primary": "#030502",
-                        "primary-container": "#1c1f17",
-                        "secondary": "#7d5700",
-                        "secondary-fixed-dim": "#f2be60",
-                        "tertiary": "#000602",
-                        "tertiary-container": "#072315",
-                        "on-primary": "#ffffff",
-                        "on-secondary": "#ffffff",
-                        "on-tertiary": "#ffffff",
-                        "surface-bright": "#fff8f0",
-                        "surface-dim": "#e1d9cb",
-                        "inverse-surface": "#343027",
-                        "inverse-on-surface": "#f8f0e2",
-                        "inverse-primary": "#c5c8bb",
-                        "error": "#ba1a1a"
-                    },
-
-                    borderRadius: {
-                        DEFAULT: "0.25rem",
-                        lg: "0.5rem",
-                        xl: "0.75rem",
-                        full: "9999px"
-                    },
-
-                    spacing: {
-                        "space-sm": "0.5rem",
-                        "space-md": "1rem",
-                        "space-lg": "1.5rem",
-                        "space-xs": "0.25rem",
-                        "space-xl": "2.5rem",
-                        "space-2xl": "4rem",
-                        "margin-mobile": "1.25rem",
-                        "margin": "3rem",
-                        "gutter": "1.5rem"
-                    },
-
-                    fontFamily: {
-                        "headline-md": ["EB Garamond"],
-                        "headline-sm": ["EB Garamond"],
-                        "body-md": ["Inter"],
-                        "label-md": ["Inter"],
-                        "label-lg": ["Inter"],
-                        "label-sm": ["Inter"]
-                    },
-
-                    fontSize: {
-                        "headline-md": ["28px", {
-                            lineHeight: "36px",
-                            fontWeight: "500"
-                        }],
-                        "headline-sm": ["22px", {
-                            lineHeight: "28px",
-                            fontWeight: "600"
-                        }],
-                        "body-md": ["16px", {
-                            lineHeight: "26px",
-                            fontWeight: "400"
-                        }],
-                        "label-md": ["13px", {
-                            lineHeight: "18px",
-                            letterSpacing: "0.06em",
-                            fontWeight: "500"
-                        }],
-                        "label-lg": ["15px", {
-                            lineHeight: "20px",
-                            letterSpacing: "0.04em",
-                            fontWeight: "600"
-                        }],
-                        "label-sm": ["11px", {
-                            lineHeight: "16px",
-                            letterSpacing: "0.08em",
-                            fontWeight: "600"
-                        }]
-                    }
-                }
-            }
-        };
-    </script>
-
 </head>
 
-<body class="bg-surface font-body-md text-on-surface">
+<body class="bg-cream font-body text-ink">
 
     <!-- Shared Header -->
     <div id="header"></div>
 
     <!-- Login Page -->
-<main class="w-full bg-surface min-h-screen">
+    <main class="w-full bg-cream min-h-screen">
+
         <div class="flex flex-col w-full">
 
-            <section class="relative w-full min-h-[calc(100vh-72px)] flex items-center justify-center py-space-xl px-margin-mobile md:px-margin bg-surface-container overflow-hidden">
+            <section class="relative w-full min-h-[calc(100vh-72px)] flex items-center justify-center py-10 px-5 md:px-12 bg-card overflow-hidden">
 
                 <!-- Background Image -->
                 <div
@@ -157,7 +55,7 @@
                 </div>
 
                 <!-- Left Decoration -->
-                <div class="absolute top-0 left-0 w-64 h-64 pointer-events-none opacity-20 text-on-surface-variant">
+                <div class="absolute top-0 left-0 w-64 h-64 pointer-events-none opacity-20 text-ink-soft">
 
                     <svg class="w-full h-full stroke-[0.75]" fill="none" stroke="currentColor" viewBox="0 0 200 200">
                         <path d="M10,10 C45,35 75,70 110,125" stroke-linecap="round"></path>
@@ -171,7 +69,7 @@
                 </div>
 
                 <!-- Right Decoration -->
-                <div class="absolute top-0 right-0 w-64 h-64 pointer-events-none opacity-20 text-on-surface-variant scale-x-[-1]">
+                <div class="absolute top-0 right-0 w-64 h-64 pointer-events-none opacity-20 text-ink-soft scale-x-[-1]">
 
                     <svg class="w-full h-full stroke-[0.75]" fill="none" stroke="currentColor" viewBox="0 0 200 200">
                         <path d="M10,10 C45,35 75,70 110,125" stroke-linecap="round"></path>
@@ -185,13 +83,12 @@
                 </div>
 
                 <!-- Login Card -->
-                <div class="relative w-full max-w-[460px] bg-surface rounded-xl p-8 md:p-10 shadow-sm z-10">
+                <div class="relative w-full max-w-[460px] bg-cream rounded-xl p-8 md:p-10 shadow-sm z-10">
 
                     <!-- Title -->
-                    <div class="flex flex-col items-center text-center mb-space-lg">
+                    <div class="flex flex-col items-center text-center mb-6">
 
-                        <!-- Original Decorative Symbol -->
-                        <div class="w-8 h-8 mb-space-xs flex items-center justify-center text-secondary">
+                        <div class="w-8 h-8 mb-1 flex items-center justify-center text-gold">
 
                             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M12 2C13.2 4.5 14.5 6.8 17 8C14.5 9.2 13.2 11.5 12 14C10.8 11.5 9.5 9.2 7 8C9.5 6.8 10.8 4.5 12 2Z"></path>
@@ -201,32 +98,32 @@
 
                         </div>
 
-                        <h1 class="font-headline-md text-headline-md text-on-surface mb-1">
+                        <h1 class="font-display text-2xl text-ink mb-1">
                             Welcome to THARA
                         </h1>
 
-                        <p class="font-headline-sm text-body-md italic text-on-surface-variant font-normal">
+                        <p class="font-display text-base italic text-ink-soft font-normal">
                             Unlock the stories of Palestine.
                         </p>
 
                     </div>
 
                     <!-- Tabs -->
-                    <div class="flex items-center gap-space-lg mb-space-lg relative">
+                    <div class="flex items-center gap-6 mb-6 relative">
 
-                        <div class="absolute bottom-0 left-0 right-0 h-px bg-surface-container-high"></div>
+                        <div class="absolute bottom-0 left-0 right-0 h-px bg-cream"></div>
 
                         <button
                             id="tab-login"
-                            class="relative z-10 font-label-md text-label-md font-medium text-on-surface pb-2 -mb-px flex-1 text-center"
-                            style="box-shadow: inset 0 -2px 0 0 #7d5700;"
+                            class="relative z-10 font-body text-sm font-medium text-ink pb-2 -mb-px flex-1 text-center"
+                            style="box-shadow: inset 0 -2px 0 0 #b88a2e;"
                             type="button">
                             Log In
                         </button>
 
                         <button
                             id="tab-signup"
-                            class="relative z-10 font-label-md text-label-md font-normal text-on-surface-variant hover:text-on-surface transition-colors pb-2 -mb-px flex-1 text-center"
+                            class="relative z-10 font-body text-sm font-normal text-ink-soft hover:text-ink transition-colors pb-2 -mb-px flex-1 text-center"
                             type="button">
                             Sign Up
                         </button>
@@ -234,12 +131,12 @@
                     </div>
 
                     <!-- Login Form -->
-                    <form id="login-form" class="flex flex-col gap-space-md" onsubmit="event.preventDefault();">
+                    <form id="login-form" class="flex flex-col gap-4" onsubmit="event.preventDefault();">
 
                         <!-- Email -->
                         <div class="flex flex-col gap-1.5">
 
-                            <label for="email" class="font-label-md text-label-md font-medium text-on-surface">
+                            <label for="email" class="font-body text-sm font-medium text-ink">
                                 Email
                             </label>
 
@@ -249,14 +146,14 @@
                                 type="email"
                                 placeholder="name@example.com"
                                 required
-                                class="h-12 w-full bg-surface-container-lowest rounded-lg px-4 font-body-md text-body-md text-on-surface placeholder:text-outline outline-none transition-shadow shadow-sm focus:shadow-[0_0_0_2px_rgba(125,87,0,0.25)]">
+                                class="h-12 w-full bg-white rounded-lg px-4 font-body text-base text-ink placeholder:text-ink-soft outline-none transition-shadow shadow-sm focus:shadow-[0_0_0_2px_rgba(184,138,46,0.25)]">
 
                         </div>
 
                         <!-- Password -->
                         <div class="flex flex-col gap-1.5">
 
-                            <label for="password" class="font-label-md text-label-md font-medium text-on-surface">
+                            <label for="password" class="font-body text-sm font-medium text-ink">
                                 Password
                             </label>
 
@@ -268,13 +165,13 @@
                                     type="password"
                                     placeholder="••••••••"
                                     required
-                                    class="h-12 w-full bg-surface-container-lowest rounded-lg pl-4 pr-11 font-body-md text-body-md text-on-surface placeholder:text-outline outline-none transition-shadow shadow-sm focus:shadow-[0_0_0_2px_rgba(125,87,0,0.25)]">
+                                    class="h-12 w-full bg-white rounded-lg pl-4 pr-11 font-body text-base text-ink placeholder:text-ink-soft outline-none transition-shadow shadow-sm focus:shadow-[0_0_0_2px_rgba(184,138,46,0.25)]">
 
                                 <button
                                     id="toggle-password"
                                     type="button"
                                     aria-label="Toggle password visibility"
-                                    class="absolute right-3 p-1 text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center">
+                                    class="absolute right-3 p-1 text-ink-soft hover:text-ink transition-colors flex items-center justify-center">
 
                                     <span id="eye-icon" class="material-symbols-outlined text-[20px]">
                                         visibility
@@ -287,22 +184,22 @@
                         </div>
 
                         <!-- Remember Me / Forgot Password -->
-                        <div class="flex items-center justify-between text-body-md font-body-md pt-0.5">
+                        <div class="flex items-center justify-between text-base font-body pt-0.5">
 
                             <label class="flex items-center gap-2 cursor-pointer select-none">
 
                                 <input
                                     name="remember"
                                     type="checkbox"
-                                    class="w-4 h-4 rounded text-tertiary-container accent-tertiary-container cursor-pointer">
+                                    class="w-4 h-4 rounded text-forest accent-forest cursor-pointer">
 
-                                <span class="font-label-sm text-label-md text-on-surface-variant">
+                                <span class="font-body text-sm text-ink-soft">
                                     Remember me
                                 </span>
 
                             </label>
 
-                            <a href="#" class="font-label-sm text-label-md text-secondary hover:underline transition-colors font-medium">
+                            <a href="#" class="font-body text-sm text-gold hover:underline transition-colors font-medium">
                                 Forgot password?
                             </a>
 
@@ -311,7 +208,7 @@
                         <!-- Login Button -->
                         <button
                             type="submit"
-                            class="h-12 w-full mt-1 bg-tertiary-container text-surface rounded-lg font-label-lg text-label-lg transition-all hover:bg-tertiary-container/90 active:scale-[0.99] flex items-center justify-center shadow-sm">
+                            class="h-12 w-full mt-1 bg-forest text-white rounded-lg font-body text-base transition-all hover:bg-forest-dark active:scale-[0.99] flex items-center justify-center shadow-sm">
                             Log In
                         </button>
 
@@ -319,10 +216,10 @@
                         <div class="relative flex items-center justify-center my-1">
 
                             <div class="absolute inset-0 flex items-center">
-                                <div class="w-full h-px bg-surface-container-high"></div>
+                                <div class="w-full h-px bg-cream"></div>
                             </div>
 
-                            <span class="relative bg-surface px-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">
+                            <span class="relative bg-cream px-3 font-body text-xs text-ink-soft uppercase tracking-widest">
                                 or
                             </span>
 
@@ -331,7 +228,7 @@
                         <!-- Google Button -->
                         <button
                             type="button"
-                            class="h-12 w-full bg-surface-container-lowest text-on-surface rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-3 transition-colors hover:bg-surface-container shadow-sm">
+                            class="h-12 w-full bg-white text-ink rounded-lg font-body text-base flex items-center justify-center gap-3 transition-colors hover:bg-card shadow-sm">
 
                             <svg class="w-5 h-5" viewBox="0 0 24 24">
                                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
@@ -345,11 +242,11 @@
                         </button>
 
                         <!-- Sign Up Link -->
-                        <div class="text-center font-body-md text-label-md text-on-surface-variant pt-2">
+                        <div class="text-center font-body text-sm text-ink-soft pt-2">
 
                             New to THARA?
 
-                            <a href="#" class="text-secondary font-semibold hover:underline ml-1">
+                            <a href="#" class="text-gold font-semibold hover:underline ml-1">
                                 Sign Up
                             </a>
 
@@ -394,20 +291,20 @@
 
                 loginTab.addEventListener('click', function () {
 
-                    loginTab.className = "relative z-10 font-label-md text-label-md font-medium text-on-surface pb-2 -mb-px flex-1 text-center";
-                    loginTab.style.boxShadow = "inset 0 -2px 0 0 #7d5700";
+                    loginTab.className = "relative z-10 font-body text-sm font-medium text-ink pb-2 -mb-px flex-1 text-center";
+                    loginTab.style.boxShadow = "inset 0 -2px 0 0 #b88a2e";
 
-                    signupTab.className = "relative z-10 font-label-md text-label-md font-normal text-on-surface-variant hover:text-on-surface transition-colors pb-2 -mb-px flex-1 text-center";
+                    signupTab.className = "relative z-10 font-body text-sm font-normal text-ink-soft hover:text-ink transition-colors pb-2 -mb-px flex-1 text-center";
                     signupTab.style.boxShadow = "none";
 
                 });
 
                 signupTab.addEventListener('click', function () {
 
-                    signupTab.className = "relative z-10 font-label-md text-label-md font-medium text-on-surface pb-2 -mb-px flex-1 text-center";
-                    signupTab.style.boxShadow = "inset 0 -2px 0 0 #7d5700";
+                    signupTab.className = "relative z-10 font-body text-sm font-medium text-ink pb-2 -mb-px flex-1 text-center";
+                    signupTab.style.boxShadow = "inset 0 -2px 0 0 #b88a2e";
 
-                    loginTab.className = "relative z-10 font-label-md text-label-md font-normal text-on-surface-variant hover:text-on-surface transition-colors pb-2 -mb-px flex-1 text-center";
+                    loginTab.className = "relative z-10 font-body text-sm font-normal text-ink-soft hover:text-ink transition-colors pb-2 -mb-px flex-1 text-center";
                     loginTab.style.boxShadow = "none";
 
                 });
