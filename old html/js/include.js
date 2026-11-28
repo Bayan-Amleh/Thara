@@ -8,7 +8,7 @@ async function loadComponent(id, path) {
 }
 
 async function init() {
-  await loadComponent("header", "/components/header.html");
+  
   await loadComponent("home", "/pages/Home/home.html");
 
   let current = location.pathname;
