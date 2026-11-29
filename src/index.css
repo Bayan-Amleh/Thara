@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+
+@theme {
+  --color-thara-bg: #1C1F17;
+  --color-thara-text: #F3EBDD;
+  --color-thara-gold: #C9993F;
+  --color-thara-green: #2F4A3A;
+
+  --font-heading: "Cormorant Garamond", serif;
+  --font-body: "Inter", sans-serif;
+}
+
+body {
+  background-color: var(--color-thara-bg);
+  color: var(--color-thara-text);
+  font-family: var(--font-body);
+}
