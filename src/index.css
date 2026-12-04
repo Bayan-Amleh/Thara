@@ -2,7 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Allura&display=swap');
 
 
-:root {
+@theme {
   --color-thara-bg: #1C1F17;
   --color-thara-text: #F3EBDD;
   --color-thara-gold: #C9993F;
