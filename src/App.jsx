@@ -10,6 +10,8 @@ import Login from './pages/Login/Login'
 import Signup from './pages/Signup/Signup'
 import About from './pages/About/About'
 import Bethlehem from "./betlehem.jsx";
+
+
 export default function App() {
   return (
     <>
@@ -27,6 +29,8 @@ export default function App() {
         <Route path="/about" element={<About />} />
         <Route path="/bethlehem" element={<Bethlehem />} />
       </Routes>
-    </>
+      <Footer />
+    </>      
+
   )
 }
