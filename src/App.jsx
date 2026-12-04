@@ -9,8 +9,7 @@ import Cart from './pages/Products/Cart'
 import Login from './pages/Login/Login'
 import Signup from './pages/Signup/Signup'
 import About from './pages/About/About'
-import Bethlehem from "./betlehem.jsx";
-
+import Footer from "./components/Footer";
 
 export default function App() {
   return (
@@ -27,7 +26,6 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/about" element={<About />} />
-        <Route path="/bethlehem" element={<Bethlehem />} />
       </Routes>
       <Footer />
     </>      
