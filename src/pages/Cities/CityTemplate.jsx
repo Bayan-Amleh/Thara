@@ -1,9 +1,18 @@
-import "./style.css";
+import { useState } from "react";
 function SideCard({ image, title }) {
 return (
-<div className="side-card">
-<img src={image} alt={title} />
-<p>{title}</p>
+<div className="relative w-full h-30 overflow-hidden rounded-xl">
+<img
+src={image}
+alt={title}
+className="w-full h-full object-cover opacity-90"
+/>
+
+  <div className="absolute inset-0 bg-linear-to-t from-black/65 via-black/10 to-transparent"></div>
+
+  <p className="absolute bottom-3 left-3.5 z-10 text-[#F3EBDD] text-[15px] font-semibold tracking-wide">
+    {title}
+  </p>
 </div>
 );
 }
@@ -12,51 +21,60 @@ function CityHero({
 cityName,
 arabicName,
 description,
+heroImage,
 viewImage,
 foodImage,
 craftsImage
 }) {
 return (
-<section className="city-hero">
+<section className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_230px] gap-5 p-5 bg-[#F3EBDD]">
 
-  <div className="hero-content">
-    <p className="eyebrow">EXPLORE THE CITY OF</p>
+  <div
+    className="relative flex flex-col justify-center min-h-107.5 p-8.75 md:p-11.25 overflow-hidden rounded-2xl bg-cover bg-center"
+    style={{
+      backgroundImage: `
+        linear-gradient(to top, rgba(243,235,221,0.98) 0%, rgba(243,235,221,0.65) 22%, rgba(243,235,221,0) 60%),
+        linear-gradient(rgba(28,31,23,0.22), rgba(28,31,23,0.22)),
+        url(${heroImage})
+      `
+    }}
+  >
+    <p className="text-[13px] font-semibold tracking-[3px] text-[#F3EBDD] mb-3">
+      EXPLORE THE CITY OF
+    </p>
 
-    <h1>
-      {cityName}
-      <span>{arabicName}</span>
-    </h1>
+    <h1 className="font-(--font-heading) text-[52px] md:text-[64px] font-semibold leading-none text-white flex items-baseline gap-4">
+  {cityName}
+  <span className="text-[30px] text-[#C9993F]">
+    {arabicName}
+  </span>
+</h1>
 
-    <p className="city-description">
+    <p className="max-w-142.5 my-5 text-[15px] leading-[1.8] text-[#F3EBDD]">
       {description}
     </p>
 
-    <div className="hero-buttons">
-      <a href="#" className="btn-primary">
+    <div className="flex flex-wrap gap-3 mt-2.5">
+      <a
+        href="#"
+        className="inline-block px-5.5 py-3 rounded-full text-white bg-[#2F4A3A] text-[14px] font-semibold hover:opacity-90"
+      >
         Explore Tourism →
       </a>
 
-      <a href="#" className="btn-secondary">
+      <a
+        href="#"
+        className="inline-block px-5.5 py-3 rounded-full border border-white text-white text-[14px] font-semibold hover:bg-white/20"
+      >
         Shop Local Products →
       </a>
     </div>
   </div>
 
-  <div className="hero-sidebar">
-    <SideCard
-      image={viewImage}
-      title="City Views"
-    />
-
-    <SideCard
-      image={foodImage}
-      title="Local Cuisine"
-    />
-
-    <SideCard
-      image={craftsImage}
-      title="Traditional Crafts"
-    />
+  <div className="flex flex-col gap-3 justify-center">
+    <SideCard image={viewImage} title="City Views" />
+    <SideCard image={foodImage} title="Local Cuisine" />
+    <SideCard image={craftsImage} title="Traditional Crafts" />
   </div>
 
 </section>
@@ -65,208 +83,330 @@ return (
 
 function AboutCity({ cityName, image, description }) {
 return (
-<section className="about-city">
+<section className="flex flex-col md:flex-row justify-between items-center gap-4 p-10 bg-[#F3EBDD]">
+<div className="w-full md:w-[50%]">
+<div className="rounded-xl border-4 border-white p-2">
+<img
+src={image}
+alt={cityName}
+className="w-full h-87.5 object-cover rounded-lg"
+/>
+</div>
+</div>
 
-  <div className="about-image">
-    <img src={image} alt={cityName} />
+  <div className="w-full md:w-[45%] mt-5 md:mt-0">
+    <h2 className="font-(--font-heading) text-[15px] md:text-[15px] text-[#C9993F] my-3.75">
+  About {cityName}
+</h2>
+    
+
+    <h3 className="font-(--font-heading) text-[38px] md:text-[44px] leading-tight mb-3.75">
+      A City of Faith, History & Timeless Beauty
+    </h3>
+
+    <p className="text-[15px] leading-[1.8] mb-3.75">
+      {description}
+    </p>
+
+   
   </div>
-
-  <div className="about-content">
-    <p>DISCOVER THE CITY</p>
-
-    <h2>About {cityName}</h2>
-
-    <p>{description}</p>
-
-    <a href="#">Discover More</a>
-  </div>
-
 </section>
 );
 }
-
-function CityFeature({ title, description }) {
+function CityFeature({ title, icon, featured }) {
 return (
-<div className="feature-card">
-<h3>{title}</h3>
-<p>{description}</p>
+<div
+className={`flex-1 flex items-center justify-center gap-3 min-h-21.25 px-3 py-4 rounded-xl ${ featured ? "bg-[#F3EBDD] border border-[#F3EBDD]" : "bg-[#E5DCCB]" }`}
+>
+<span className="text-[#1C1F17] text-xl">{icon}</span>
+<h3 className="text-sm md:text-base font-medium text-[#1C1F17] text-center">
+{title}
+</h3>
 </div>
 );
 }
 
 function CityFeatures({ features }) {
 return (
-<section className="city-features">
+<section className="px-10 pb-10 bg-[#F3EBDD]">
+<div className="flex flex-col md:flex-row items-center gap-1 p-2 rounded-2xl bg-[#E5DCCB]">
+<CityFeature
+title={features[0].title}
+icon="✦"
+/>
 
-  <CityFeature
-    title={features[0].title}
-    description={features[0].description}
-  />
+    <CityFeature
+      title={features[1].title}
+      icon="✦"
+      featured={true}
+    />
 
-  <CityFeature
-    title={features[1].title}
-    description={features[1].description}
-  />
-
-  <CityFeature
-    title={features[2].title}
-    description={features[2].description}
-  />
-
+    <CityFeature
+      title={features[2].title}
+      icon="✦"
+    />
+  </div>
 </section>
 );
 }
-
 function ExperienceCard({ title, image, description }) {
+const [isImageOpen, setIsImageOpen] = useState(false);
+
 return (
-<div className="experience-card">
+<>
+<div className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm">
+<button
+type="button"
+onClick={() => setIsImageOpen(true)}
+className="w-full h-57.5 overflow-hidden cursor-zoom-in"
+>
+<img
+src={image}
+alt={title}
+className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+/>
+</button>
 
-  <img src={image} alt={title} />
+    <div className="flex flex-col flex-1 p-5">
+      <h3 className="font-[var(--font-heading)] text-[27px] font-semibold text-[#1C1F17] mb-2">
+        {title}
+      </h3>
 
-  <div className="experience-content">
-    <h3>{title}</h3>
+      <p className="text-[14px] leading-[1.8] text-gray-500 mb-4">
+        {description}
+      </p>
 
-    <p>{description}</p>
-
-    <a href="#">Discover More →</a>
+      <a
+        href="#"
+        className="mt-auto text-[#C9993F] text-[14px] font-semibold hover:underline"
+      >
+        Learn More →
+      </a>
+    </div>
   </div>
 
-</div>
+  {isImageOpen && (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-5"
+      onClick={() => setIsImageOpen(false)}
+    >
+      <button
+        type="button"
+        onClick={() => setIsImageOpen(false)}
+        className="absolute top-5 right-6 text-white text-4xl"
+      >
+        ×
+      </button>
+
+      <img
+        src={image}
+        alt={title}
+        className="max-w-full max-h-[85vh] object-contain rounded-xl"
+        onClick={(e) => e.stopPropagation()}
+      />
+    </div>
+  )}
+</>
 );
 }
 
-function TopExperiences({ experiences }) {
+function TopExperiences({ experiences, cityName }) {
 return (
-<section className="top-experiences">
-
-  <div className="section-heading">
-    <p>EXPLORE</p>
-
-    <h2>Top Experiences</h2>
-
-    <p>Discover the best experiences in the city.</p>
+<section className="p-7.5 bg-[#F3EBDD]">
+<div className="text-left mb-8">
+<h2 className="font-[var(--font-heading)] text-[48px] md:text-[58px] font-bold text-[#1C1F17] leading-tight">
+  Top Experiences in {cityName}
+</h2>
   </div>
 
-  <ExperienceCard
-    title={experiences[0].title}
-    image={experiences[0].image}
-    description={experiences[0].description}
-  />
-
-  <ExperienceCard
-    title={experiences[1].title}
-    image={experiences[1].image}
-    description={experiences[1].description}
-  />
-
-  <ExperienceCard
-    title={experiences[2].title}
-    image={experiences[2].image}
-    description={experiences[2].description}
-  />
-
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    {experiences.map((experience, index) => (
+      <ExperienceCard
+        key={index}
+        title={experience.title}
+        image={experience.image}
+        description={experience.description}
+      />
+    ))}
+  </div>
 </section>
 );
 }
 
-function ProductCard({ title, image, description }) {
+function ProductCard({ title, image, description, price }) {
+const [isImageOpen, setIsImageOpen] = useState(false);
+
 return (
-<div className="product-card">
+<>
+<div className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm">
+<div className="relative w-full h-[230px]">
+<button
+type="button"
+onClick={() => setIsImageOpen(true)}
+className="w-full h-full overflow-hidden cursor-zoom-in"
+>
+<img
+src={image}
+alt={title}
+className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+/>
+</button>
 
-  <img src={image} alt={title} />
+      <button
+        type="button"
+        aria-label="Add to favorites"
+        className="absolute top-3 right-3 z-10 flex items-center justify-center w-10 h-10 rounded-full bg-white text-[#C9993F] text-[24px] shadow-md transition-transform duration-200 hover:scale-110 active:scale-90"
+      >
+        ♡
+      </button>
+    </div>
 
-  <div className="product-content">
-    <h3>{title}</h3>
+    <div className="flex flex-col flex-1 p-5">
+      <h3 className="font-[var(--font-heading)] text-[27px] font-semibold text-[#1C1F17] mb-2">
+        {title}
+      </h3>
 
-    <p>{description}</p>
+      <p className="text-[14px] leading-[1.8] text-gray-500 mb-4">
+        {description}
+      </p>
 
-    <a href="#">Discover Product →</a>
+      <p className="mt-auto text-[#C9993F] text-[17px] font-semibold">
+        ₪ {price}
+      </p>
+    </div>
   </div>
 
-</div>
+  {isImageOpen && (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-5"
+      onClick={() => setIsImageOpen(false)}
+    >
+      <button
+        type="button"
+        onClick={() => setIsImageOpen(false)}
+        className="absolute top-5 right-6 text-white text-4xl"
+      >
+        ×
+      </button>
+
+      <img
+        src={image}
+        alt={title}
+        className="max-w-full max-h-[85vh] object-contain rounded-xl"
+        onClick={(e) => e.stopPropagation()}
+      />
+    </div>
+  )}
+</>
 );
 }
 
-function LocalProducts({ products }) {
+function LocalProducts({ products, cityName }) {
 return (
-<section className="local-products">
+<section className="p-7.5 bg-[#F3EBDD]">
 
-  <div className="section-heading">
-    <p>MADE WITH LOCAL HERITAGE</p>
+  <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
+    <h2 className="font-[var(--font-heading)] text-[48px] md:text-[58px] font-bold text-[#1C1F17] leading-tight ">
+      Local Products in {cityName}
+    </h2>
 
-    <h2>Local Products</h2>
-
-    <p>Discover local products and crafts.</p>
+    <a
+      href="#"
+      className="text-[#C9993F] text-[15px] font-semibold hover:underline transition-all"
+    >
+      View All Products →
+    </a>
   </div>
 
-  <ProductCard
-    title={products[0].title}
-    image={products[0].image}
-    description={products[0].description}
-  />
+  
 
-  <ProductCard
-    title={products[1].title}
-    image={products[1].image}
-    description={products[1].description}
-  />
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    {products.map((product, index) => (
+      <ProductCard
+        key={index}
+        title={product.title}
+        image={product.image}
+        description={product.description}
+        price={product.price}
+      />
+    ))}
+  </div>
 
-  <ProductCard
-    title={products[2].title}
-    image={products[2].image}
-    description={products[2].description}
-  />
+  <div className="mt-10 rounded-4xl bg-[#1C1F17] px-5 py-7 md:py-8 text-center max-w-275 mx-auto">
+
+    <h2 className="font-[var(--font-heading)] text-[34px] md:text-[46px] font-semibold text-[#F3EBDD] mb-7">
+      More than a destination ... It's a story
+    </h2>
+
+    <div className="flex flex-wrap justify-center gap-4">
+
+      <a
+        href="#"
+        className="inline-block rounded-full bg-[#C9993F] px-7 py-3 text-[14px] font-semibold text-[#1C1F17] transition-all duration-200 hover:brightness-110 active:scale-95"
+      >
+        Add {cityName} To My Trip
+      </a>
+
+      <a
+        href="#"
+        className="inline-block rounded-full border border-[#F3EBDD] px-7 py-3 text-[14px] font-semibold text-[#F3EBDD] transition-all duration-200 hover:bg-[#F3EBDD] hover:text-[#1C1F17] active:scale-95"
+      >
+        Explore All Cities
+      </a>
+
+    </div>
+  </div>
 
 </section>
 );
 }
-
 function Footer() {
 return (
-<footer className="site-footer">
-<h2>THARA</h2>
+<footer className="text-center p-7.5 bg-[#1C1F17] text-white">
+<h2 className="text-[30px] mb-2.5">THARA</h2>
 <p>Every City Holds a Story</p>
 </footer>
 );
 }
+
 export default function CityTemplate({
-  cityName = "City Name",
-  arabicName = "اسم المدينة",
-  description = "City description",
-  viewImage = "",
-  foodImage = "",
-  craftsImage = "",
-  aboutImage = "",
-  aboutDescription = "About the city",
-  features = [
-    { title: "Feature 1", description: "Feature description" },
-    { title: "Feature 2", description: "Feature description" },
-    { title: "Feature 3", description: "Feature description" }
-  ],
-  experiences = [
-    { title: "Experience 1", image: "", description: "Experience description" },
-    { title: "Experience 2", image: "", description: "Experience description" },
-    { title: "Experience 3", image: "", description: "Experience description" }
-  ],
-  products = [
-    { title: "Product 1", image: "", description: "Product description" },
-    { title: "Product 2", image: "", description: "Product description" },
-    { title: "Product 3", image: "", description: "Product description" }
-  ]
+cityName = "City Name",
+arabicName = "اسم المدينة",
+description = "City description",
+heroImage = "",
+viewImage = "",
+foodImage = "",
+craftsImage = "",
+aboutImage = "",
+aboutDescription = "About the city",
+features = [
+{ title: "Feature 1", description: "Feature description" },
+{ title: "Feature 2", description: "Feature description" },
+{ title: "Feature 3", description: "Feature description" }
+],
+experiences = [
+{ title: "Experience 1", image: "", description: "Experience description" },
+{ title: "Experience 2", image: "", description: "Experience description" },
+{ title: "Experience 3", image: "", description: "Experience description" }
+],
+products = [
+{ title: "Product 1", image: "", description: "Product description" },
+{ title: "Product 2", image: "", description: "Product description" },
+{ title: "Product 3", image: "", description: "Product description" }
+]
 }) {
-
 return (
-<>
+<div className="min-h-screen font-sans text-base leading-normal bg-[#F3EBDD] text-[#1C1F17]">
 <main>
-
-    <CityHero
-      cityName={cityName}
-      arabicName={arabicName}
-      description={description}
-      viewImage={viewImage}
-      foodImage={foodImage}
-      craftsImage={craftsImage}
-    />
+<CityHero
+cityName={cityName}
+arabicName={arabicName}
+description={description}
+heroImage={heroImage}
+viewImage={viewImage}
+foodImage={foodImage}
+craftsImage={craftsImage}
+/>
 
     <AboutCity
       cityName={cityName}
@@ -274,21 +414,14 @@ return (
       description={aboutDescription}
     />
 
-    <CityFeatures
-      features={features}
-    />
+    <CityFeatures features={features} />
 
-    <TopExperiences
-      experiences={experiences}
-    />
+    <TopExperiences experiences={experiences} cityName={cityName} />
 
-    <LocalProducts
-      products={products}
-    />
-
+    <LocalProducts products={products} cityName={cityName} />
   </main>
 
   <Footer />
-</>
+</div>
 );
 }
