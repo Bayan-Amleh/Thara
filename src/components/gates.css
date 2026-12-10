@@ -157,4 +157,70 @@
   }
 
 }
+.gate-key {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  pointer-events: none;
+}
+.gate-keyhole {
+  position: absolute;
+  transform: translate(-50%, -50%);
 
+  width: 12px;
+  height: 18px;
+
+  border-radius: 50% 50% 40% 40%;
+  background-color: #1C1F17;
+  border: 2px solid #C9993F;
+
+  z-index: 15;
+  transition: box-shadow 0.3s ease;
+}
+.gate-keyhole.is-active {
+  box-shadow:
+    0 0 8px 3px rgba(201, 153, 63, 0.8),
+    0 0 18px 6px rgba(201, 153, 63, 0.5);
+}
+.gate-key {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  pointer-events: none;
+  transition: filter 0.3s ease;
+}
+
+.gate-key.near-door {
+  filter: drop-shadow(0 0 8px #C9993F);
+}
+.gate-leaf {
+  transition: transform 1s ease;
+  transform-origin: left center;
+}
+
+.gate-door.is-opening .leaf-left {
+  transform: perspective(800px) rotateY(-100deg);
+}
+
+.gate-door.is-opening .leaf-right {
+  transform: perspective(800px) rotateY(100deg);
+}
+
+.gate-door.is-opening .gate-glow {
+  opacity: 1;
+}
+.gate-city-name {
+  position: absolute;
+  transform: translate(-50%, -50%);
+
+  color: #F3EBDD;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  font-weight: 600;
+
+  z-index: 999;
+  white-space: nowrap;
+  pointer-events: none;
+
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+}
