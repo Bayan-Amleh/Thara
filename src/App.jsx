@@ -11,6 +11,8 @@ import Signup from './pages/Signup/Signup'
 import About from './pages/About/About'
 import Footer from "./components/Footer";
 import GatesScene from "./components/GatesScene";
+import Betlahem from './pages/Cities/betlahem';
+
 export default function App() {
   return (
     <>
@@ -27,6 +29,7 @@ export default function App() {
         <Route path="/signup" element={<Signup />} />
         <Route path="/about" element={<About />} />
         <Route path="/cities" element={<GatesScene />} />
+        <Route path="/cities/bethlehem" element={<Betlahem />} />
       </Routes>
       <Footer />
     </>      
