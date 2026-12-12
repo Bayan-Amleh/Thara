@@ -1,31 +1,30 @@
 
 import CityTemplate from "./CityTemplate";
 
+import hero from "../../assets/betlahem-hero.jpg";
+import view from "../../assets/betlahem-view.jpg";
+import food from "../../assets/betlahem-food.jpg";
+import crafts from "../../assets/betlahem-crafts.jpg";
+import about from "../../assets/betlahem-about.jpg";
+
+
 function Betlahem() {
   return (
     <CityTemplate
       cityName="Betlahem"
       arabicName="بيت لحم"
       description="Betlahem is a historic Palestinian city known for its religious significance, cultural heritage, and beautiful architecture."
-      heroImage="/assets/betlahem-hero.jpg"
-      viewImage="/assets/betlahem-view.jpg"
-      foodImage="/assets/betlahem-food.jpg"
-      craftsImage="/assets/betlahem-crafts.jpg"
-      aboutImage="/assets/betlahem-about.jpg"
+      heroImage={hero}
+        viewImage={view}
+        foodImage={food}
+        craftsImage={crafts}
+        aboutImage={about}
+      
       aboutDescription="Betlahem is one of Palestine's most historic cities. It is known for its rich heritage, traditional architecture, religious landmarks, and Palestinian culture."
       features={[
-        {
-          title: "Historical Heritage",
-          description: "Betlahem is rich in history, ancient landmarks, and cultural traditions."
-        },
-        {
-          title: "Palestinian Culture",
-          description: "The city preserves Palestinian customs, traditional crafts, and local identity."
-        },
-        {
-          title: "Traditional Architecture",
-          description: "Betlahem is known for its historic stone buildings and beautiful architectural character."
-        }
+        { title: "Historical Heritage"},
+         { title: "Palestinian Culture"},
+         { title: "Traditional Architecture" },
       ]}
       experiences={[
         {
@@ -59,7 +58,7 @@ function Betlahem() {
           title: "Betlahem Souvenirs",
           description: "Handmade souvenirs inspired by Betlahem's culture and history.",
           image: "/assets/betlahem-product3.jpg"
-        }
+        },
       ]}
     />
   );

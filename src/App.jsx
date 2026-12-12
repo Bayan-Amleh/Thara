@@ -1,6 +1,6 @@
 
-import Betlahem from './pages/Cities/betlahem';
+import About from './pages/About/About';
 
 export default function App() {
-  return <Betlahem />;
+  return <About/>;
 }

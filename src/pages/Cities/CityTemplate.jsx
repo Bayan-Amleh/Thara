@@ -56,14 +56,14 @@ return (
 
     <div className="flex flex-wrap gap-3 mt-2.5">
       <a
-        href="#"
+        href="#top-experiences"
         className="inline-block px-5.5 py-3 rounded-full text-white bg-[#2F4A3A] text-[14px] font-semibold hover:opacity-90"
       >
         Explore Tourism →
       </a>
 
       <a
-        href="#"
+        href="#local-products"
         className="inline-block px-5.5 py-3 rounded-full border border-white text-white text-[14px] font-semibold hover:bg-white/20"
       >
         Shop Local Products →
@@ -212,7 +212,7 @@ className="w-full h-full object-cover transition-transform duration-300 hover:sc
 
 function TopExperiences({ experiences, cityName }) {
 return (
-<section className="p-7.5 bg-[#F3EBDD]">
+<section id="top-experiences" className="p-7.5 bg-[#F3EBDD]">
 <div className="text-left mb-8">
 <h2 className="font-[var(--font-heading)] text-[48px] md:text-[58px] font-bold text-[#1C1F17] leading-tight">
   Top Experiences in {cityName}
@@ -239,7 +239,7 @@ const [isImageOpen, setIsImageOpen] = useState(false);
 return (
 <>
 <div className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm">
-<div className="relative w-full h-[230px]">
+<div className="relative w-full h-57.5">
 <button
 type="button"
 onClick={() => setIsImageOpen(true)}
@@ -303,7 +303,7 @@ className="w-full h-full object-cover transition-transform duration-300 hover:sc
 
 function LocalProducts({ products, cityName }) {
 return (
-<section className="p-7.5 bg-[#F3EBDD]">
+<section id="local-products" className="p-7.5 bg-[#F3EBDD]">
 
   <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
     <h2 className="font-[var(--font-heading)] text-[48px] md:text-[58px] font-bold text-[#1C1F17] leading-tight ">
