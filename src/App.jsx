@@ -14,6 +14,8 @@ import Nablus from './pages/Cities/Nablus';
 import Gaza from './pages/Cities/Gaza';
 import Ramallah from './pages/Cities/Ramallah';
 import Betlahem from './pages/Cities/betlahem';
+import Jerusalem from './pages/Cities/jerusalem';
+import Jenin from './pages/Cities/Jenin';
 
 import Plan from './pages/TripPlanner/Plan';
 
@@ -65,19 +67,29 @@ export default function App() {
       <Header />
 
       <Routes>
+        {/* Home */}
         <Route path="/" element={<Home />} />
 
+        {/* Explore */}
         <Route path="/explore" element={<Explore />} />
 
+        {/* Cities */}
         <Route path="/cities" element={<GatesScene />} />
+
         <Route path="/cities/nablus" element={<Nablus />} />
         <Route path="/cities/gaza" element={<Gaza />} />
         <Route path="/cities/ramallah" element={<Ramallah />} />
         <Route path="/cities/bethlehem" element={<Betlahem />} />
+        <Route path="/cities/jerusalem" element={<Jerusalem />} />
+        <Route path="/cities/jenin" element={<Jenin />} />
+
+        {/* General City Template */}
         <Route path="/cities/:cityId" element={<CityTemplate />} />
 
+        {/* Trip Planner */}
         <Route path="/plan" element={<Plan />} />
 
+        {/* Products */}
         <Route
           path="/products"
           element={<Products addToCart={addToCart} />}
@@ -88,6 +100,7 @@ export default function App() {
           element={<ProductDetails addToCart={addToCart} />}
         />
 
+        {/* Cart */}
         <Route
           path="/cart"
           element={
@@ -99,8 +112,11 @@ export default function App() {
           }
         />
 
+        {/* Authentication */}
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
+
+        {/* About */}
         <Route path="/about" element={<About />} />
       </Routes>
 
