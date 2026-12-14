@@ -12,11 +12,13 @@ import experience2 from "../../assets/jenin-exp2.jpg";
 import experience3 from "../../assets/jenin-exp3.jpg";
 import experience4 from "../../assets/jenin-exp4.jpg";
 
-function Jenin() {
-return (
-<CityTemplate
-cityName="Jenin"
-arabicName="جنين"
+function Jenin({ addToCart }) {
+  return (
+    <CityTemplate
+      cityName="Jenin"
+      cityId="jenin"
+      addToCart={addToCart}
+      arabicName="جنين"
 description="A beautiful Palestinian city known for its fertile agricultural lands, olive groves, rich cultural heritage, and warm local traditions."
 
   heroImage={hero}
@@ -56,32 +58,6 @@ description="A beautiful Palestinian city known for its fertile agricultural lan
     }
   ]}
 
-  products={[
-    {
-      title: "Jenin Olive Oil",
-      image: "/assets/Jenin-product1.jpg",
-      description: "Traditional Palestinian olive oil produced from local olive groves.",
-    
-    },
-    {
-      title: "Olive Oil Soap",
-      image: "/assets/Jenin-product2.jpg",
-      description: "Traditional handmade soap inspired by Palestinian olive oil heritage.",
-    
-    },
-    {
-      title: "Palestinian Embroidery",
-      image: "/assets/Jenin-product3.jpg",
-      description: "Traditional embroidered pieces reflecting Palestinian identity and craftsmanship.",
-      
-    },
-    {
-      title: "Local Honey",
-      image: "/assets/Jenin-product4.jpg",
-      description: "Natural honey representing the agricultural richness of the Jenin region.",
-    
-    }
-  ]}
 />
 );
 }

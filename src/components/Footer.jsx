@@ -79,7 +79,7 @@ function Footer() {
     </li>
 
     <li>
-      <a href="/contact" className="hover:text-[#C9993F] transition-colors">
+      <a href="/Contact" className="hover:text-[#C9993F] transition-colors">
         Contact
       </a>
     </li>

@@ -16,10 +16,12 @@ import product2 from "../../assets/nablus-knafeh.jpg";
 import product3 from "../../assets/nablus-olive-oil.jpg";
 import product4 from "../../assets/nablus-embroidery.jpg";
 
-function Nablus() {
+function Nablus({ addToCart }) {
   return (
     <CityTemplate
       cityName="Nablus"
+      cityId="nablus"
+      addToCart={addToCart}
       arabicName="نابلس"
       description="known for its ancient architecture, rich cultural heritage, traditional markets, and famous Palestinian cuisine."
       heroImage={hero}
@@ -55,28 +57,7 @@ function Nablus() {
           image: experience4,
         },
       ]}
-      products={[
-        {
-          title: "Nabulsi Soap",
-          description: "Traditional olive oil soap handmade in Nablus.",
-          image: product1,
-        },
-        {
-          title: "Nabulsi Knafeh",
-          description: "A famous Palestinian dessert known for its rich flavor.",
-          image: product2,
-        },
-        {
-          title: "Olive Oil",
-          description: "Traditional Palestinian olive oil from local olive trees.",
-          image: product3,
-        },
-        {
-          title: "Traditional Embroidery",
-          description: "Handcrafted Palestinian embroidery reflecting local heritage.",
-          image: product4,
-        },
-      ]}
+   
     />
   );
 }

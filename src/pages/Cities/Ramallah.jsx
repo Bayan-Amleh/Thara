@@ -11,10 +11,12 @@ import experience2 from "../../assets/ramallah-dar-zahran.jpg";
 import experience3 from "../../assets/ramallah-ein-qinya.jpg";
 import experience4 from "../../assets/ramallah-mahmoud-darwish.jpg";
 
-function Ramallah() {
+function Ramallah({ addToCart }) {
   return (
     <CityTemplate
       cityName="Ramallah"
+      cityId="ramallah"
+      addToCart={addToCart}
       arabicName="رام الله"
       description="known for its vibrant atmosphere, cultural events, beautiful landscapes, and rich Palestinian traditions."
       heroImage={hero}
@@ -50,28 +52,7 @@ function Ramallah() {
           image: experience4,
         },
       ]}
-      products={[
-        {
-          title: "Traditional Maftoul",
-          description: "A traditional Palestinian dish prepared with handmade couscous.",
-          image: food,
-        },
-        {
-          title: "Olive Oil",
-          description: "Locally produced Palestinian olive oil.",
-          image: about,
-        },
-        {
-          title: "Traditional Pottery",
-          description: "Handmade pottery inspired by Palestinian culture.",
-          image: crafts,
-        },
-        {
-          title: "Handmade Crafts",
-          description: "Traditional handmade products created by local artisans.",
-          image: crafts,
-        },
-      ]}
+     
     />
   );
 }

@@ -11,10 +11,12 @@ import experience1 from "../../assets/jerusalem-exp1.jpg";
 import experience2 from "../../assets/jerusalem-exp2.jpg";
 import experience3 from "../../assets/jerusalem-exp3.jpg";
 import experience4 from "../../assets/jerusalem-exp4.jpg";
-function Jerusalem() {
+function Jerusalem({ addToCart }) {
   return (
     <CityTemplate
       cityName="Jerusalem"
+      cityId="jerusalem"
+      addToCart={addToCart}
       arabicName="القدس"
       description="for its ancient architecture, rich cultural heritage, religious landmarks, and vibrant traditional markets."
       heroImage={hero}
@@ -52,28 +54,7 @@ function Jerusalem() {
           image: experience4
         },
       ]}
-      products={[
-        {
-          title: "Jerusalem K3aik",
-          description: "Traditional Palestinian handicrafts made from olive wood.",
-          image: "/assets/Jerusalem-product1.jpg"
-        },
-        {
-          title: "Palestinian Embroidery",
-          description: "Traditional Palestinian embroidery reflecting local heritage.",
-          image: "/assets/Jerusalem-product2.jpg"
-        },
-        {
-          title: "Olive Wood Crafts",
-          description: "Handmade souvenirs inspired by Jerusalem's culture and history.",
-          image: "/assets/Jerusalem-product3.jpg"
-        },
-         {
-          title: "Traditional Spices",
-          description: "Handmade souvenirs inspired by Jerusalem's culture and history.",
-          image: "/assets/Jerusalem-product4.jpg"
-        },
-      ]}
+     
     />
   );
 }

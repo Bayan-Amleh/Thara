@@ -12,10 +12,12 @@ import experience2 from "../../assets/betlahem-exp2.jpg";
 import experience3 from "../../assets/betlahem-exp3.jpg";
 import experience4 from "../../assets/betlahem-exp4.jpg";
 
-function Betlahem() {
+function Bethlehem({ addToCart }) {
   return (
     <CityTemplate
-      cityName="Betlahem"
+      cityName="Bethlehem"
+      cityId="bethlehem"
+      addToCart={addToCart}
       arabicName="بيت لحم"
       description="Betlahem is a historic Palestinian city known for its religious significance, cultural heritage, and beautiful architecture."
       heroImage={hero}
@@ -52,25 +54,9 @@ function Betlahem() {
           image: experience4
         }
       ]}
-      products={[
-        {
-          title: "Olive Wood Crafts",
-          description: "Traditional Palestinian handicrafts made from olive wood.",
-          image: "/assets/betlahem-product1.jpg"
-        },
-        {
-          title: "Embroidered Products",
-          description: "Traditional Palestinian embroidery reflecting local heritage.",
-          image: "/assets/betlahem-product2.jpg"
-        },
-        {
-          title: "Betlahem Souvenirs",
-          description: "Handmade souvenirs inspired by Betlahem's culture and history.",
-          image: "/assets/betlahem-product3.jpg"
-        },
-      ]}
+     
     />
   );
 }
 
-export default Betlahem;
+export default Bethlehem;

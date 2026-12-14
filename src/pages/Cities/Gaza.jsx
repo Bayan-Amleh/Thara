@@ -11,10 +11,12 @@ import experience2 from "../../assets/gaza-great-omari-mosque.jpg";
 import experience3 from "../../assets/gaza-qasr-al-basha.jpg";
 import experience4 from "../../assets/gaza-beach.jpg";
 
-function Gaza() {
+function Gaza({ addToCart }) {
   return (
     <CityTemplate
       cityName="Gaza"
+      cityId="gaza"
+      addToCart={addToCart}
       arabicName="غزة"
       description="known for its long history, beautiful Mediterranean coast, rich cultural heritage, and traditional Palestinian markets."
       heroImage={hero}
@@ -50,28 +52,7 @@ function Gaza() {
           image: experience4,
         },
       ]}
-      products={[
-        {
-          title: "Gaza Embroidery",
-          description: "Traditional Palestinian embroidery reflecting Gaza's cultural heritage.",
-          image: crafts,
-        },
-        {
-          title: "Pottery Crafts",
-          description: "Handmade pottery inspired by traditional Palestinian craftsmanship.",
-          image: crafts,
-        },
-        {
-          title: "Traditional Foods",
-          description: "Local Palestinian foods known for their distinctive flavors.",
-          image: food,
-        },
-        {
-          title: "Handmade Crafts",
-          description: "Traditional handmade products reflecting local culture.",
-          image: crafts,
-        },
-      ]}
+    
     />
   );
 }

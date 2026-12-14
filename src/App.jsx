@@ -16,6 +16,7 @@ import Ramallah from './pages/Cities/Ramallah';
 import Betlahem from './pages/Cities/betlahem';
 import Jerusalem from './pages/Cities/jerusalem';
 import Jenin from './pages/Cities/Jenin';
+import Hebron from './pages/Cities/Hebron';
 
 import Plan from './pages/TripPlanner/Plan';
 
@@ -26,6 +27,7 @@ import Cart from './pages/Products/Cart';
 import Login from './pages/Login/Login';
 import Signup from './pages/Signup/Signup';
 import About from './pages/About/About';
+import Contact from './pages/Contact';
 
 export default function App() {
   const [cartItems, setCartItems] = useState([]);
@@ -67,29 +69,29 @@ export default function App() {
       <Header />
 
       <Routes>
-        {/* Home */}
+      
         <Route path="/" element={<Home />} />
 
-        {/* Explore */}
+       
         <Route path="/explore" element={<Explore />} />
 
-        {/* Cities */}
         <Route path="/cities" element={<GatesScene />} />
 
-        <Route path="/cities/nablus" element={<Nablus />} />
-        <Route path="/cities/gaza" element={<Gaza />} />
-        <Route path="/cities/ramallah" element={<Ramallah />} />
-        <Route path="/cities/bethlehem" element={<Betlahem />} />
-        <Route path="/cities/jerusalem" element={<Jerusalem />} />
-        <Route path="/cities/jenin" element={<Jenin />} />
+        <Route path="/cities/ramallah" element={<Ramallah addToCart={addToCart} />} />
+<Route path="/cities/jerusalem" element={<Jerusalem addToCart={addToCart} />} />
+<Route path="/cities/nablus" element={<Nablus addToCart={addToCart} />} />
+<Route path="/cities/jenin" element={<Jenin addToCart={addToCart} />} />
+<Route path="/cities/hebron" element={<Hebron addToCart={addToCart} />} />
+<Route path="/cities/gaza" element={<Gaza addToCart={addToCart} />} />
+<Route path="/cities/betlahem" element={<Betlahem addToCart={addToCart} />} />
 
-        {/* General City Template */}
+        
         <Route path="/cities/:cityId" element={<CityTemplate />} />
 
-        {/* Trip Planner */}
+       
         <Route path="/plan" element={<Plan />} />
 
-        {/* Products */}
+        
         <Route
           path="/products"
           element={<Products addToCart={addToCart} />}
@@ -100,7 +102,7 @@ export default function App() {
           element={<ProductDetails addToCart={addToCart} />}
         />
 
-        {/* Cart */}
+        
         <Route
           path="/cart"
           element={
@@ -112,11 +114,12 @@ export default function App() {
           }
         />
 
-        {/* Authentication */}
+     
         <Route path="/login" element={<Login />} />
+        <Route path="/Contact" element={<Contact />} />
         <Route path="/signup" element={<Signup />} />
 
-        {/* About */}
+      
         <Route path="/about" element={<About />} />
       </Routes>
 
