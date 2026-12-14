@@ -11,6 +11,7 @@ import Login from './pages/Login/Login'
 import Signup from './pages/Signup/Signup'
 import About from './pages/About/About'
 import Footer from "./components/Footer";
+import ProductDetails from './pages/Products/ProductDetails'
 
 export default function App() {
   const [cartItems, setCartItems] = useState([]);
@@ -54,6 +55,10 @@ function removeFromCart(id) {
         <Route
   path="/products"
   element={<Products addToCart={addToCart} />}
+/>
+<Route
+  path="/products/:id"
+  element={<ProductDetails addToCart={addToCart} />}
 />
        <Route
   path="/cart"
