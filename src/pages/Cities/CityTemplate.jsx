@@ -151,7 +151,6 @@ icon="✦"
 }
 function ExperienceCard({ title, image, description }) {
 const [isImageOpen, setIsImageOpen] = useState(false);
-
 return (
 <>
 <div className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm">
@@ -299,7 +298,6 @@ className="w-full h-full object-cover transition-transform duration-300 hover:sc
 function LocalProducts({ products, cityName, onAddToTrip }) {
 return (
 <section id="local-products" className="p-7.5 bg-[#F3EBDD]">
-
   <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
     <h2 className="font-[var(--font-heading)] text-[48px] md:text-[58px] font-bold text-[#1C1F17] leading-tight ">
       Local Products in {cityName}

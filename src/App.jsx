@@ -4,6 +4,7 @@ import Header from './components/Header'
 import Home from './pages/Home/Home'
 import Explore from './pages/Exploring/Explore'
 import CityTemplate from './pages/Cities/CityTemplate'
+import Nablus from './pages/Cities/Nablus'
 import Plan from './pages/TripPlanner/Plan'
 import Products from './pages/Products/Products'
 import Cart from './pages/Products/Cart'
@@ -25,6 +26,45 @@ export default function App() {
       return [...currentCities, city];
     });
   };
+import Gaza from "./pages/Cities/Gaza";
+import Ramallah from "./pages/Cities/Ramallah";
+
+
+import Betlahem from './pages/Cities/betlahem';
+
+export default function App() {
+  return <Betlahem/>;
+
+export default function App() {
+  const [cartItems, setCartItems] = useState([]);
+    function addToCart(product) {
+     
+  const found = cartItems.find((item) => item.id === product.id);
+
+  if (found) {
+    setCartItems(cartItems.map((item) =>
+      item.id === product.id
+        ? { ...item, qty: item.qty + 1 }
+        : item
+    ));
+  } else {
+    setCartItems([...cartItems, { ...product, qty: 1 }]);
+  }
+}
+  function updateQuantity(id, change) {
+  setCartItems(
+    cartItems
+      .map((item) =>
+        item.id === id
+          ? { ...item, qty: item.qty + change }
+          : item
+      )
+      .filter((item) => item.qty > 0)
+  );
+}
+function removeFromCart(id) {
+  setCartItems(cartItems.filter((item) => item.id !== id));
+}
   return (
     <>
       <Header />
@@ -48,7 +88,8 @@ export default function App() {
         <Route path="/about" element={<About />} />
         <Route path="/cities" element={<GatesScene />} />
         <Route path="/cities/bethlehem" element={<Betlahem />} />
-        <Route path="/Hebron" element ={<Hebron />} />
+        <Route path="/cities/nablus" element={<Nablus />} />
+        <Route path="/cities/gaza" element={<Gaza />} />
       </Routes>
       <Footer />
     </>      

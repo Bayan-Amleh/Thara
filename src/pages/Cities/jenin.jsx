@@ -7,7 +7,10 @@ import food from "../../assets/jenin-food.jpg";
 import crafts from "../../assets/jenin-crafts.jpg";
 import about from "../../assets/jenin-about.jpg";
 
-
+import experience1 from "../../assets/jenin-exp1.jpg";
+import experience2 from "../../assets/jenin-exp2.jpg";
+import experience3 from "../../assets/jenin-exp3.jpg";
+import experience4 from "../../assets/jenin-exp4.jpg";
 
 function Jenin() {
 return (
@@ -33,22 +36,22 @@ description="A beautiful Palestinian city known for its fertile agricultural lan
   experiences={[
     {
       title: "Explore Jenin Old City",
-      image: "/assets/Jenin-experience1.jpg",
+      image: experience1,
       description: "Discover traditional streets, local shops, and the authentic atmosphere of Jenin."
     },
     {
       title: "Visit Burqin Church",
-      image: "/assets/Jenin-experience2.jpg",
+      image: experience2,
       description: "Explore the historic church of Burqin and discover an important part of the region's heritage."
     },
     {
       title: "Discover The Freedom Theatre",
-      image: "/assets/Jenin-experience3.jpg",
+      image: experience3,
       description: "Experience the artistic and cultural spirit of Jenin through its local theatre."
     },
     {
       title: "Enjoy Marj Ibn Amer",
-      image: "/assets/Jenin-experience4.jpg",
+      image: experience4,
       description: "Admire the beautiful agricultural plains and natural landscapes surrounding Jenin."
     }
   ]}
