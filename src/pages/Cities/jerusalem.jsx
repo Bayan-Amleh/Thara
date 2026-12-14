@@ -11,12 +11,14 @@ import experience1 from "../../assets/jerusalem-exp1.jpg";
 import experience2 from "../../assets/jerusalem-exp2.jpg";
 import experience3 from "../../assets/jerusalem-exp3.jpg";
 import experience4 from "../../assets/jerusalem-exp4.jpg";
-function Jerusalem({ addToCart }) {
+function Jerusalem({ props }) {
   return (
     <CityTemplate
+    
+      {...props}
       cityName="Jerusalem"
       cityId="jerusalem"
-      addToCart={addToCart}
+      
       arabicName="القدس"
       description="for its ancient architecture, rich cultural heritage, religious landmarks, and vibrant traditional markets."
       heroImage={hero}

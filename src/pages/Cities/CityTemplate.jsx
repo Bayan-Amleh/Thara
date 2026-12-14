@@ -216,7 +216,7 @@ function ProductCard({ product, addToCart }) {
   const [added, setAdded] = useState(false);
 
   const handleAdd = () => {
-    addToCart(product);
+    addToCart?.(product);
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
   };
@@ -260,7 +260,7 @@ function ProductCard({ product, addToCart }) {
   );
 }
 
-function LocalProducts({ products, cityName, addToCart }) {
+function LocalProducts({ products, cityName, addToCart, onAddToTrip }) {
   return (
     <section id="local-products" className="p-7.5 bg-[#F3EBDD]">
       <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
@@ -268,12 +268,12 @@ function LocalProducts({ products, cityName, addToCart }) {
           Local Products in {cityName}
         </h2>
 
-        <a
-          href="#"
+        <Link
+          to="/products"
           className="text-[#C9993F] text-[15px] font-semibold hover:underline transition-all"
         >
           View All Products →
-        </a>
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -291,21 +291,22 @@ function LocalProducts({ products, cityName, addToCart }) {
           More than a destination ... It's a story
         </h2>
 
-        <div className="flex flex-wrap justify-center gap-4">
-          <a
-            href="#"
-            className="inline-block rounded-full bg-[#C9993F] px-7 py-3 text-[14px] font-semibold text-[#1C1F17] transition-all duration-200 hover:brightness-110 active:scale-95"
-          >
-            Add {cityName} To My Trip
-          </a>
+    <div className="flex flex-wrap justify-center gap-4">
+  <button
+    type="button"
+    onClick={() => onAddToTrip?.(cityName)}
+    className="inline-block rounded-full bg-[#C9993F] px-7 py-3 text-[14px] font-semibold text-[#1C1F17] transition-all duration-200 hover:brightness-110 active:scale-95"
+  >
+    Add {cityName} To My Trip
+  </button>
 
-          <a
-            href="#"
-            className="inline-block rounded-full border border-[#F3EBDD] px-7 py-3 text-[14px] font-semibold text-[#F3EBDD] transition-all duration-200 hover:bg-[#F3EBDD] hover:text-[#1C1F17] active:scale-95"
-          >
-            Explore All Cities
-          </a>
-        </div>
+  <Link
+    to="/cities"
+    className="inline-block rounded-full border border-[#F3EBDD] px-7 py-3 text-[14px] font-semibold text-[#F3EBDD] transition-all duration-200 hover:bg-[#F3EBDD] hover:text-[#1C1F17] active:scale-95"
+  >
+    Explore All Cities
+  </Link>
+</div>
       </div>
     </section>
   );
@@ -324,6 +325,8 @@ export default function CityTemplate({
   cityId,
   cityName = "City Name",
   arabicName = "اسم المدينة",
+  onAddToTrip,
+  addToCart,
   description = "City description",
   heroImage = "",
   viewImage = "",
@@ -340,9 +343,7 @@ export default function CityTemplate({
     { title: "Experience 1", image: "", description: "Experience description" },
     { title: "Experience 2", image: "", description: "Experience description" },
     { title: "Experience 3", image: "", description: "Experience description" }
-  ],
-  products = [],
-  addToCart
+  ]
 }) {
   const allProducts = useProducts();
 
@@ -380,7 +381,9 @@ export default function CityTemplate({
           products={cityProducts}
           cityName={cityName}
           addToCart={addToCart}
+          onAddToTrip={onAddToTrip}
         />
+        
       </main>
 
       <Footer />

@@ -1,4 +1,3 @@
-
 import { Routes, Route } from 'react-router-dom';
 import { useState } from 'react';
 
@@ -31,6 +30,16 @@ import Contact from './pages/Contact';
 
 export default function App() {
   const [cartItems, setCartItems] = useState([]);
+  const [selectedCities, setSelectedCities] = useState([]);
+
+  const addCityToTrip = (city) => {
+    setSelectedCities((currentCities) => {
+      if (currentCities.includes(city)) {
+        return currentCities;
+      }
+      return [...currentCities, city];
+    });
+  };
 
   function addToCart(product) {
     const found = cartItems.find((item) => item.id === product.id);
@@ -69,29 +78,29 @@ export default function App() {
       <Header />
 
       <Routes>
-      
         <Route path="/" element={<Home />} />
 
-       
         <Route path="/explore" element={<Explore />} />
 
         <Route path="/cities" element={<GatesScene />} />
+<Route path="/cities/ramallah" element={<Ramallah addToCart={addToCart} onAddToTrip={addCityToTrip} />} />
+<Route path="/cities/jerusalem" element={<Jerusalem addToCart={addToCart} onAddToTrip={addCityToTrip} />} />
+<Route path="/cities/nablus" element={<Nablus addToCart={addToCart} onAddToTrip={addCityToTrip} />} />
+<Route path="/cities/jenin" element={<Jenin addToCart={addToCart} onAddToTrip={addCityToTrip} />} />
+<Route path="/cities/hebron" element={<Hebron addToCart={addToCart} onAddToTrip={addCityToTrip} />} />
+<Route path="/cities/gaza" element={<Gaza addToCart={addToCart} onAddToTrip={addCityToTrip} />} />
+<Route path="/cities/betlahem" element={<Betlahem addToCart={addToCart} onAddToTrip={addCityToTrip} />} />
 
-        <Route path="/cities/ramallah" element={<Ramallah addToCart={addToCart} />} />
-<Route path="/cities/jerusalem" element={<Jerusalem addToCart={addToCart} />} />
-<Route path="/cities/nablus" element={<Nablus addToCart={addToCart} />} />
-<Route path="/cities/jenin" element={<Jenin addToCart={addToCart} />} />
-<Route path="/cities/hebron" element={<Hebron addToCart={addToCart} />} />
-<Route path="/cities/gaza" element={<Gaza addToCart={addToCart} />} />
-<Route path="/cities/betlahem" element={<Betlahem addToCart={addToCart} />} />
+        <Route
+          path="/cities/:cityId"
+          element={<CityTemplate onAddToTrip={addCityToTrip} addToCart={addToCart} />}
+        />
 
-        
-        <Route path="/cities/:cityId" element={<CityTemplate />} />
+        <Route
+          path="/plan"
+          element={<Plan selectedCities={selectedCities} />}
+        />
 
-       
-        <Route path="/plan" element={<Plan />} />
-
-        
         <Route
           path="/products"
           element={<Products addToCart={addToCart} />}
@@ -102,7 +111,6 @@ export default function App() {
           element={<ProductDetails addToCart={addToCart} />}
         />
 
-        
         <Route
           path="/cart"
           element={
@@ -114,12 +122,10 @@ export default function App() {
           }
         />
 
-     
         <Route path="/login" element={<Login />} />
         <Route path="/Contact" element={<Contact />} />
         <Route path="/signup" element={<Signup />} />
 
-      
         <Route path="/about" element={<About />} />
       </Routes>
 

@@ -1,4 +1,4 @@
-
+import { Link } from "react-router-dom";
 function Footer() {
   return (
     <footer className="w-full bg-[#1C1F17] text-[#F3EBDD] pt-16 pb-10">
@@ -48,17 +48,17 @@ function Footer() {
       </a>
     </li>
 
-    <li>
-      <a href="/plan-your-trip" className="hover:text-[#C9993F] transition-colors">
-        Plan Your Trip
-      </a>
-    </li>
+ <li>
+    <Link to="/plan" className="hover:text-[#C9993F] transition-colors">
+      Plan Your Trip
+    </Link>
+  </li>
 
-    <li>
-      <a href="/shop" className="hover:text-[#C9993F] transition-colors">
-        Shop
-      </a>
-    </li>
+  <li>
+    <Link to="/products" className="hover:text-[#C9993F] transition-colors">
+      Shop
+    </Link>
+  </li>
 
   </ul>
   
