@@ -1,4 +1,5 @@
 import { Routes, Route } from 'react-router-dom'
+import { useState } from 'react'
 import Header from './components/Header'
 import Home from './pages/Home/Home'
 import Explore from './pages/Exploring/Explore'
@@ -19,6 +20,35 @@ import Ramallah from "./pages/Cities/Ramallah";
 
 
 export default function App() {
+  const [cartItems, setCartItems] = useState([]);
+    function addToCart(product) {
+     
+  const found = cartItems.find((item) => item.id === product.id);
+
+  if (found) {
+    setCartItems(cartItems.map((item) =>
+      item.id === product.id
+        ? { ...item, qty: item.qty + 1 }
+        : item
+    ));
+  } else {
+    setCartItems([...cartItems, { ...product, qty: 1 }]);
+  }
+}
+  function updateQuantity(id, change) {
+  setCartItems(
+    cartItems
+      .map((item) =>
+        item.id === id
+          ? { ...item, qty: item.qty + change }
+          : item
+      )
+      .filter((item) => item.qty > 0)
+  );
+}
+function removeFromCart(id) {
+  setCartItems(cartItems.filter((item) => item.id !== id));
+}
   return (
     <>
       <Header />
@@ -33,8 +63,20 @@ export default function App() {
 <Route path="/cities/ramallah" element={<Ramallah />} />
         <Route path="/cities/:cityId" element={<CityTemplate />} />
         <Route path="/plan" element={<Plan />} />
-        <Route path="/products" element={<Products />} />
-        <Route path="/cart" element={<Cart />} />
+        <Route
+  path="/products"
+  element={<Products addToCart={addToCart} />}
+/>
+<Route
+  path="/products/:id"
+  element={<ProductDetails addToCart={addToCart} />}
+/>
+       <Route
+  path="/cart"
+  element={
+    <Cart items={cartItems} updateQuantity={updateQuantity} removeFromCart={removeFromCart}/>
+  }
+/>
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/about" element={<About />} />
