@@ -3,6 +3,9 @@ import Header from './components/Header'
 import Home from './pages/Home/Home'
 import Explore from './pages/Exploring/Explore'
 import CityTemplate from './pages/Cities/CityTemplate'
+import Nablus from './pages/Cities/Nablus'
+import Gaza from './pages/Cities/Gaza'
+import Ramallah from "./pages/Cities/Ramallah";
 import Plan from './pages/TripPlanner/Plan'
 import Products from './pages/Products/Products'
 import Cart from './pages/Products/Cart'
@@ -18,6 +21,11 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/explore" element={<Explore />} />
+
+        <Route path="/cities/nablus" element={<Nablus />} />
+<Route path="/cities/gaza" element={<Gaza />} />
+
+<Route path="/cities/ramallah" element={<Ramallah />} />
         <Route path="/cities/:cityId" element={<CityTemplate />} />
         <Route path="/plan" element={<Plan />} />
         <Route path="/products" element={<Products />} />
