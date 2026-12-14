@@ -12,14 +12,14 @@ function Header(){
   <nav className="flex items-center gap-8 md:gap-12">
 
   <Link to="/" className="nav-link">Home</Link>
-  <Link to="/exploring" className="nav-link">Cities</Link>
+  <Link to="/cities" className="nav-link">Cities</Link>
   <Link to="/plan" className="nav-link">Plan Your Trip</Link>
   <Link to="/products" className="nav-link">Shop</Link>
   <Link to="/about" className="nav-link">About</Link>
 </nav>
 <div className="flex items-center gap-8 shrink-0">
 
-  {/* Search */}
+ 
   <Link
     to="/search"
     aria-label="Search"
@@ -41,7 +41,7 @@ function Header(){
     </svg>
   </Link>
 
-  {/* Cart */}
+
   <Link
     to="/cart"
     aria-label="Cart"

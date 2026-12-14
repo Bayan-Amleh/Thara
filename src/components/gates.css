@@ -1,158 +1,226 @@
-/* =====================================================
-   GATES SCENE  (all class names start with "gate-" so they
-   never clash with Tailwind or other components)
-   ===================================================== */
 
-/* 1) The scene: the image keeps its real proportions,
-      so the doors and the hotspots always stay together. */
+/* Main page */
 .gate-scene {
-  position: relative;
+  min-height: calc(100vh - 72px);
+  background-color: #1C1F17;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: calc(100vh - 72px);   /* 72px = header height */
-  overflow: hidden;
-  background: #1C1F17;
+  padding: 20px 0;
 }
 
+/* Background image */
 .gate-stage {
   position: relative;
-  /* never taller than the screen; --ratio is set from the image by React */
-  width: min(100%, calc((100vh - 72px) * var(--ratio, 1.78)));
-  transition: transform 1s cubic-bezier(.7, 0, .3, 1);
+  width: 100%;
+  max-width: 1600px;
+  margin: auto;
 }
 
-.gate-stage img { display: block; width: 100%; height: auto; user-select: none; }
-
-/* hide the normal cursor only where the key replaces it */
-@media (hover: hover) and (pointer: fine) {
-  .gate-stage,
-  .gate-stage .gate-door { cursor: none; }
+.gate-background {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
 }
 
-/* 2) The doors (hotspots).
-      Numbers come from the DOORS array in GatesScene.jsx:
-      --l left, --t top, --w width, --h height (all in %) */
+/* Page title */
+.gate-title {
+  position: absolute;
+  top: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  text-align: center;
+  color: #1C1F17;
+}
+
+.gate-title span {
+  color: #C9993F;
+  font-size: 30px;
+}
+
+.gate-title h1 {
+  font-family: serif;
+  font-size: 32px;
+  letter-spacing: 8px;
+  margin: 0;
+}
+
+.gate-title p {
+  font-family: serif;
+  font-style: italic;
+  font-size: 20px;
+  margin-top: 5px;
+}
+
+/* Doors */
 .gate-door {
   position: absolute;
-  left: calc(var(--l) * 1%);
-  top: calc(var(--t) * 1%);
-  width: calc(var(--w) * 1%);
-  height: calc(var(--h) * 1%);
+  top: 30%;
+  height: 56%;
   z-index: 10;
-  border-radius: 9999px 9999px 0 0;     /* arch */
-  perspective: 900px;                    /* needed for the 3D swing */
-  outline: none;
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Light behind the door */
+.gate-behind {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse,
+    #FFE2A0,
+    #E3A94A,
+    #7A4A14
+  );
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+/* Door itself */
+.gate-leaf {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #59391E,
+    #A4773D,
+    #59391E
+  );
+  border: 2px solid #C9993F;
+  opacity: 0;
+  transition: transform 1s ease, opacity 0.5s;
+}
+
+/* Single door */
+.gate-leaf.leaf-left {
+  transform-origin: left center;
+}
+
+/* Right door */
+.gate-leaf.leaf-right {
+  transform-origin: right center;
+}
+
+/* Hover effect */
+.gate-door:hover .gate-glow {
+  background-color: rgba(201, 153, 63, 0.2);
+  box-shadow: 0 0 15px #C9993F;
+}
+
+/* Door opening */
+.gate-door.is-opening .gate-behind {
+  opacity: 1;
+}
+
+.gate-door.is-opening .gate-leaf {
+  opacity: 1;
+}
+
+.gate-door.is-opening .gate-leaf.leaf-left {
+  transform: rotateY(70deg);
+}
+
+.gate-door.is-opening .gate-leaf.leaf-right {
+  transform: rotateY(-70deg);
 }
 
 .gate-glow {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  transition: background-color .3s, box-shadow .3s, opacity .3s;
-}
-.gate-door:hover .gate-glow,
-.gate-door:focus-visible .gate-glow {
-  background-color: rgba(201, 153, 63, .2);
-  box-shadow: 0 0 12px 3px rgba(150, 120, 63, .5);
-}
-
-/* 3) The keyhole */
-.gate-keyhole {
-  position: absolute;
-  left: var(--kx, 50%);
-  top: var(--ky, 62%);
-  width: clamp(11px, 1.1vw, 22px);
-  height: auto;
-  transform: translate(-50%, -50%);
-  opacity: .4;                 /* quiet hint when nothing is hovered */
-  pointer-events: none;
-  transition: opacity .3s, filter .3s;
-}
-.gate-door:hover .gate-keyhole,
-.gate-door:focus-visible .gate-keyhole {
-  opacity: 1;
-  filter: drop-shadow(0 0 6px rgba(255, 214, 120, .9));
-}
-
-/* 4) Opening: a copy of the door that swings + warm light behind it */
-.gate-behind,
-.gate-leaf {
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px 9999px 0 0;
-  opacity: 0;
+  transition: background-color 0.3s;
   pointer-events: none;
 }
-
-.gate-behind {
-  background: radial-gradient(ellipse at 50% 72%, #FFE2A0 0%, #E3A94A 32%, #7A4A14 72%, #2A1707 100%);
-  transition: opacity .15s;
-}
-
-/* the copy shows exactly the part of the image that sits under this door.
-   --img is set by React on .gate-scene (so Vite can handle the image path) */
-.gate-leaf {
-  background-image: var(--img);
-  background-repeat: no-repeat;
-  background-size: calc(10000% / var(--w)) calc(10000% / var(--h));
-  background-position: calc(var(--l) / (100 - var(--w)) * 100%) calc(var(--t) / (100 - var(--h)) * 100%);
-  transition: transform 1s cubic-bezier(.5, 0, .2, 1), filter 1s;
-}
-.gate-leaf.leaf-left  { transform-origin: left center; }
-.gate-leaf.leaf-right { transform-origin: right center; }
-
-/* double door = two halves, each hinged on its outer edge */
-.gate-leaf.is-half.leaf-left  { clip-path: inset(0 50% 0 0); }
-.gate-leaf.is-half.leaf-right { clip-path: inset(0 0 0 50%); }
-
-.gate-door.is-opening .gate-behind { opacity: 1; }
-.gate-door.is-opening .gate-leaf   { opacity: 1; filter: brightness(.75); }
-.gate-door.is-opening .gate-leaf.leaf-left  { transform: rotateY(72deg); }
-.gate-door.is-opening .gate-leaf.leaf-right { transform: rotateY(-72deg); }
-.gate-door.is-opening .gate-glow,
-.gate-door.is-opening .gate-keyhole { opacity: 0; }
-
-/* 5) The key: its TIP is the cursor point, so aiming is exact */
 .gate-key {
   position: fixed;
-  left: 0;
-  top: 0;
-  width: 96px;
-  height: 36px;
-  z-index: 50;
+  transform: translate(-50%, -50%);
+  z-index: 20;
   pointer-events: none;
-  opacity: 0;
-  transform-origin: 0 0;
-  will-change: transform;
-  transition: opacity .25s;
-  filter: drop-shadow(0 10px 7px rgba(0, 0, 0, .45));   /* key floats above the door */
 }
-.gate-key.is-near { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .55)); }  /* close = tight shadow */
 
-/* 6) Entering the city */
-.gate-scene.is-entering .gate-stage { transform: scale(8); }
-.gate-title { transition: opacity .25s; }
-.gate-scene.is-entering .gate-title { opacity: 0; }
+@media (max-width: 768px) {
 
-.gate-flash {
+  .gate-title h1 {
+    font-size: 20px;
+    letter-spacing: 5px;
+  }
+
+  .gate-title p {
+    font-size: 13px;
+  }
+
+  .gate-title span {
+    font-size: 20px;
+  }
+
+}
+.gate-key {
   position: fixed;
-  inset: 0;
-  z-index: 60;
+  transform: translate(-50%, -50%);
+  z-index: 20;
   pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(circle at 50% 55%, #FFE9B8 0%, #E3A94A 60%, #7A4A14 100%);
-  transition: opacity .35s;
 }
-.gate-scene.is-entering .gate-flash { opacity: 1; transition: opacity .5s .45s; }
+.gate-keyhole {
+  position: absolute;
+  transform: translate(-50%, -50%);
 
-/* 7) Helpers */
-.gate-door:focus-visible { outline: 2px solid #C9993F; outline-offset: 3px; }
+  width: 12px;
+  height: 18px;
 
-/* add ?debug at the end of the page link to calibrate */
-.gate-scene.is-debug .gate-door    { outline: 1px dashed red; }
-.gate-scene.is-debug .gate-keyhole { opacity: 1; outline: 1px solid cyan; }
+  border-radius: 50% 50% 40% 40%;
+  background-color: #1C1F17;
+  border: 2px solid #C9993F;
 
-@media (prefers-reduced-motion: reduce) {
-  .gate-stage, .gate-leaf, .gate-behind, .gate-flash { transition: none; }
+  z-index: 15;
+  transition: box-shadow 0.3s ease;
+}
+.gate-keyhole.is-active {
+  box-shadow:
+    0 0 8px 3px rgba(201, 153, 63, 0.8),
+    0 0 18px 6px rgba(201, 153, 63, 0.5);
+}
+.gate-key {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  pointer-events: none;
+  transition: filter 0.3s ease;
+}
+
+.gate-key.near-door {
+  filter: drop-shadow(0 0 8px #C9993F);
+}
+.gate-leaf {
+  transition: transform 1s ease;
+  transform-origin: left center;
+}
+
+.gate-door.is-opening .leaf-left {
+  transform: perspective(800px) rotateY(-100deg);
+}
+
+.gate-door.is-opening .leaf-right {
+  transform: perspective(800px) rotateY(100deg);
+}
+
+.gate-door.is-opening .gate-glow {
+  opacity: 1;
+}
+.gate-city-name {
+  position: absolute;
+  transform: translate(-50%, -50%);
+
+  color: #F3EBDD;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  font-weight: 600;
+
+  z-index: 999;
+  white-space: nowrap;
+  pointer-events: none;
+
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
 }
