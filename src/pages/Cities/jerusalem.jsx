@@ -7,7 +7,10 @@ import food from "../../assets/jerusalem-food.jpg";
 import crafts from "../../assets/jerusalem-crafts.jpg";
 import about from "../../assets/jerusalem-about.jpg";
 
-
+import experience1 from "../../assets/jerusalem-exp1.jpg";
+import experience2 from "../../assets/jerusalem-exp2.jpg";
+import experience3 from "../../assets/jerusalem-exp3.jpg";
+import experience4 from "../../assets/jerusalem-exp4.jpg";
 function Jerusalem() {
   return (
     <CityTemplate
@@ -31,22 +34,22 @@ function Jerusalem() {
         {
           title: "Explore Al-Aqsa Mosque",
           description: "Discover the beauty and spiritual significance of Al-Aqsa Mosque and its historic surroundings.",
-          image: "/assets/Jerusalem-experience1.jpg"
+          image: experience1
         },
         {
           title: "Walk Through the Old City",
           description: "Wander through ancient stone alleys, historic gates, and traditional Palestinian markets.",
-          image: "/assets/Jerusalem-experience2.jpg"
+          image: experience2
         },
         {
           title: "Visita Mount of Olives",
           description: "Enjoy breathtaking views overlooking Jerusalem’s historic Old City.",
-          image: "/assets/Jerusalem-experience3.jpg"
+          image: experience3
         },
         {
         title: "Discover the Tower of David",
           description: "Explore Jerusalem’s historic citadel and discover stories from the city’s past.",
-          image: "/assets/Jerusalem-experience4.jpg"
+          image: experience4
         },
       ]}
       products={[

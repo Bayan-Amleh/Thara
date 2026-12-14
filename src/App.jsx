@@ -18,6 +18,10 @@ import Gaza from "./pages/Cities/Gaza";
 import Ramallah from "./pages/Cities/Ramallah";
 
 
+import Betlahem from './pages/Cities/betlahem';
+
+export default function App() {
+  return <Betlahem/>;
 
 export default function App() {
   const [cartItems, setCartItems] = useState([]);
