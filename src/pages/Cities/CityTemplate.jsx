@@ -175,12 +175,7 @@ className="w-full h-full object-cover transition-transform duration-300 hover:sc
         {description}
       </p>
 
-      <a
-        href="#"
-        className="mt-auto text-[#C9993F] text-[14px] font-semibold hover:underline"
-      >
-        Learn More →
-      </a>
+    
     </div>
   </div>
 
@@ -300,7 +295,7 @@ className="w-full h-full object-cover transition-transform duration-300 hover:sc
 );
 }
 
-function LocalProducts({ products, cityName }) {
+function LocalProducts({ products, cityName, onAddToTrip }) {
 return (
 <section id="local-products" className="p-7.5 bg-[#F3EBDD]">
   <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
@@ -338,13 +333,13 @@ return (
 
     <div className="flex flex-wrap justify-center gap-4">
 
-      <a
-        href="#"
-        className="inline-block rounded-full bg-[#C9993F] px-7 py-3 text-[14px] font-semibold text-[#1C1F17] transition-all duration-200 hover:brightness-110 active:scale-95"
-      >
-        Add {cityName} To My Trip
-      </a>
-
+    <button
+  type="button"
+  onClick={() => onAddToTrip?.(cityName)}
+  className="inline-block rounded-full bg-[#C9993F] px-7 py-3 text-[14px] font-semibold text-[#1C1F17] transition-all duration-200 hover:brightness-110 active:scale-95"
+>
+  Add {cityName} To My Trip
+</button>
       <a
         href="#"
         className="inline-block rounded-full border border-[#F3EBDD] px-7 py-3 text-[14px] font-semibold text-[#F3EBDD] transition-all duration-200 hover:bg-[#F3EBDD] hover:text-[#1C1F17] active:scale-95"
@@ -370,6 +365,7 @@ return (
 export default function CityTemplate({
 cityName = "City Name",
 arabicName = "اسم المدينة",
+onAddToTrip,
 description = "City description",
 heroImage = "",
 viewImage = "",
@@ -416,7 +412,11 @@ craftsImage={craftsImage}
 
     <TopExperiences experiences={experiences} cityName={cityName} />
 
-    <LocalProducts products={products} cityName={cityName} />
+    <LocalProducts
+  products={products}
+  cityName={cityName}
+  onAddToTrip={onAddToTrip}
+/>
   </main>
 
   <Footer />

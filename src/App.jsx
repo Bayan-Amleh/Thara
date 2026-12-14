@@ -14,6 +14,18 @@ import About from './pages/About/About'
 import Footer from "./components/Footer";
 import GatesScene from "./components/GatesScene";
 import Betlahem from './pages/Cities/betlahem';
+import Hebron from "./pages/Cities/Hebron";
+export default function App() {
+  const [selectedCities, setSelectedCities] = useState([]);
+
+  const addCityToTrip = (city) => {
+    setSelectedCities((currentCities) => {
+      if (currentCities.includes(city)) {
+        return currentCities;
+      }
+      return [...currentCities, city];
+    });
+  };
 import Gaza from "./pages/Cities/Gaza";
 import Ramallah from "./pages/Cities/Ramallah";
 
@@ -60,27 +72,17 @@ function removeFromCart(id) {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/explore" element={<Explore />} />
-
-        <Route path="/cities/nablus" element={<Nablus />} />
-<Route path="/cities/gaza" element={<Gaza />} />
-
-<Route path="/cities/ramallah" element={<Ramallah />} />
-        <Route path="/cities/:cityId" element={<CityTemplate />} />
-        <Route path="/plan" element={<Plan />} />
-        <Route
-  path="/products"
-  element={<Products addToCart={addToCart} />}
-/>
-<Route
-  path="/products/:id"
-  element={<ProductDetails addToCart={addToCart} />}
-/>
        <Route
-  path="/cart"
-  element={
-    <Cart items={cartItems} updateQuantity={updateQuantity} removeFromCart={removeFromCart}/>
-  }
+  path="/cities/:cityId"
+  element={<CityTemplate onAddToTrip={addCityToTrip} />}
 />
+
+<Route
+  path="/plan"
+  element={<Plan selectedCities={selectedCities} />}
+/>
+        <Route path="/products" element={<Products />} />
+        <Route path="/cart" element={<Cart />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/about" element={<About />} />
