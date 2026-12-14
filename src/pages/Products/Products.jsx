@@ -23,14 +23,11 @@ const products = [
   { id: 22, title: "Traditional Palestinian Silver Jewelry", description: "Traditional Palestinian silver jewelry, handcrafted with beautiful cultural designs and intricate details.", price: 35 },
 ];
 
-function ProductCard({ product }) {
+function ProductCard({ product, addToCart }) {
   return (
     <div className="w-48 rounded-lg bg-amber-50 border border-amber-200 p-4">
       <img
-        src={`/products/${product.id}.jpeg`}
-        alt={product.title}
-        className="w-full h-auto rounded-lg"
-      />
+        src={`/products/${product.id}.jpeg`} alt={product.title} className="w-full h-auto rounded-lg" />
       <h2 className="font-serif text-base font-bold mt-3 text-stone-800">
         {product.title}
       </h2>
@@ -39,15 +36,17 @@ function ProductCard({ product }) {
       </p>
       <div className="flex justify-between items-center">
         <span className="font-bold text-amber-800">{product.price}₪</span>
-        <button className="bg-amber-800 text-amber-50 px-4 py-2 mt-1 rounded-full hover:bg-stone-700">
-          Add to Cart
-        </button>
+        <button
+  onClick={() => addToCart(product)}
+  className="bg-amber-800 text-amber-50 px-4 py-2 mt-1 rounded-full hover:bg-stone-700">
+    Add to Cart
+    </button>
       </div>
     </div>
   );
 }
 
-export default function Products() {
+export default function Products({ addToCart }) {
   return (
     <div>
       <h1 className="font-serif text-3xl font-bold text-center mt-10 py-2">
@@ -59,9 +58,13 @@ export default function Products() {
         placeholder="Search..."
         className="text-thara-dark p-2 rounded-lg m-4 ml-auto block"
       />
-      <div className="flex flex-wrap justify-center gap-4 m-10">
+          <div className="flex flex-wrap justify-center gap-4 m-10">
         {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
+          <ProductCard
+            key={product.id}
+            product={product}
+            addToCart={addToCart}
+          />
         ))}
       </div>
     </div>
