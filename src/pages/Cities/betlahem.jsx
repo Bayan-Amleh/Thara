@@ -7,6 +7,10 @@ import food from "../../assets/betlahem-food.jpg";
 import crafts from "../../assets/betlahem-crafts.jpg";
 import about from "../../assets/betlahem-about.jpg";
 
+import experience1 from "../../assets/betlahem-exp1.jpg";
+import experience2 from "../../assets/betlahem-exp2.jpg";
+import experience3 from "../../assets/betlahem-exp3.jpg";
+import experience4 from "../../assets/betlahem-exp4.jpg";
 
 function Betlahem() {
   return (
@@ -30,17 +34,22 @@ function Betlahem() {
         {
           title: "Church of the Nativity",
           description: "Visit one of the most important historical and religious landmarks in Betlahem.",
-          image: "/assets/betlahem-experience1.jpg"
+          image: experience1
         },
         {
           title: "Old City",
           description: "Explore the historic streets, old buildings, and traditional atmosphere of Betlahem.",
-          image: "/assets/betlahem-experience2.jpg"
+          image:experience2
         },
         {
           title: "Manger Square",
           description: "Discover the famous square surrounded by historic landmarks and local shops.",
-          image: "/assets/betlahem-experience3.jpg"
+          image: experience3
+        },
+        {
+          title: "xplore Shepherds' Field",
+          description: "Discover the historic Shepherds' Field in Beit Sahour, a peaceful site surrounded by beautiful landscapes.",
+          image: experience4
         }
       ]}
       products={[
