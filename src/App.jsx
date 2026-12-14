@@ -14,7 +14,7 @@ import Gaza from './pages/Cities/Gaza';
 import Ramallah from './pages/Cities/Ramallah';
 import Betlahem from './pages/Cities/betlahem';
 import Jerusalem from './pages/Cities/jerusalem';
-import Jenin from './pages/Cities/Jenin';
+import Jenin from './pages/Cities/jenin';
 import Hebron from './pages/Cities/Hebron';
 
 import Plan from './pages/TripPlanner/Plan';
