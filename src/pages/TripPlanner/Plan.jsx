@@ -1,8 +1,8 @@
 import { useState } from "react";
 
-function PlanYourTrip() {
+function PlanYourTrip( { selectedCities =[]} ) {
 
-  const [cities, setCities] = useState([]);
+  const [cities, setCities] = useState(selectedCities);
   const [interests, setInterests] = useState([]);
   const [budget, setBudget] = useState("");
   const [stay, setStay] = useState("");
