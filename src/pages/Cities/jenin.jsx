@@ -12,12 +12,14 @@ import experience2 from "../../assets/jenin-exp2.jpg";
 import experience3 from "../../assets/jenin-exp3.jpg";
 import experience4 from "../../assets/jenin-exp4.jpg";
 
-function Jenin({ addToCart }) {
+function Jenin({ addToCart  ,onAddToTrip }) {
   return (
     <CityTemplate
       cityName="Jenin"
       cityId="jenin"
       addToCart={addToCart}
+       onAddToTrip={onAddToTrip}
+    
       arabicName="جنين"
 description="A beautiful Palestinian city known for its fertile agricultural lands, olive groves, rich cultural heritage, and warm local traditions."
 

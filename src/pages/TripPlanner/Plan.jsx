@@ -45,7 +45,24 @@ function PlanYourTrip( { selectedCities =[]} ) {
       <p className="text-center mb-10">
         Create your perfect journey through Palestine
       </p>
+{selectedCities.length > 0 && (
+  <section className="max-w-5xl mx-auto mb-8 bg-[#FBF7EF] border border-[#C9993F] rounded-2xl p-6">
+    <h2 className="text-2xl font-heading mb-5 text-[#1C1F17]">
+      My Selected Destinations
+    </h2>
 
+    <div className="flex flex-wrap gap-3">
+      {selectedCities.map((city) => (
+        <span
+          key={city}
+          className="bg-[#2F4A3A] text-white px-5 py-3 rounded-xl"
+        >
+          {city} ✓
+        </span>
+      ))}
+    </div>
+  </section>
+)}
       <main className="max-w-5xl mx-auto px-6 md:px-10">
 
         {/* cities */}

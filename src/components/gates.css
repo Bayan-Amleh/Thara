@@ -1,5 +1,5 @@
 
-/* Main page */
+
 .gate-scene {
   min-height: calc(100vh - 72px);
   background-color: #1C1F17;
@@ -9,7 +9,7 @@
   padding: 20px 0;
 }
 
-/* Background image */
+
 .gate-stage {
   position: relative;
   width: 100%;
@@ -24,7 +24,7 @@
   user-select: none;
 }
 
-/* Page title */
+
 .gate-title {
   position: absolute;
   top: 3%;
@@ -54,7 +54,7 @@
   margin-top: 5px;
 }
 
-/* Doors */
+
 .gate-door {
   position: absolute;
   top: 30%;
@@ -65,7 +65,7 @@
   cursor: pointer;
 }
 
-/* Light behind the door */
+
 .gate-behind {
   position: absolute;
   inset: 0;
@@ -79,7 +79,7 @@
   transition: opacity 0.5s;
 }
 
-/* Door itself */
+
 .gate-leaf {
   position: absolute;
   inset: 0;
@@ -94,23 +94,23 @@
   transition: transform 1s ease, opacity 0.5s;
 }
 
-/* Single door */
+
 .gate-leaf.leaf-left {
   transform-origin: left center;
 }
 
-/* Right door */
+
 .gate-leaf.leaf-right {
   transform-origin: right center;
 }
 
-/* Hover effect */
+
 .gate-door:hover .gate-glow {
   background-color: rgba(201, 153, 63, 0.2);
   box-shadow: 0 0 15px #C9993F;
 }
 
-/* Door opening */
+
 .gate-door.is-opening .gate-behind {
   opacity: 1;
 }

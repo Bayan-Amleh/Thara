@@ -261,6 +261,13 @@ function ProductCard({ product, addToCart }) {
 }
 
 function LocalProducts({ products, cityName, addToCart, onAddToTrip }) {
+  const [added, setAdded] = useState(false);
+
+  const handleAddToTrip = () => {
+    onAddToTrip?.(cityName);
+    setAdded(true);
+  };
+  
   return (
     <section id="local-products" className="p-7.5 bg-[#F3EBDD]">
       <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
@@ -292,13 +299,13 @@ function LocalProducts({ products, cityName, addToCart, onAddToTrip }) {
         </h2>
 
     <div className="flex flex-wrap justify-center gap-4">
-  <button
-    type="button"
-    onClick={() => onAddToTrip?.(cityName)}
-    className="inline-block rounded-full bg-[#C9993F] px-7 py-3 text-[14px] font-semibold text-[#1C1F17] transition-all duration-200 hover:brightness-110 active:scale-95"
-  >
-    Add {cityName} To My Trip
-  </button>
+<button
+  type="button"
+  onClick={handleAddToTrip}
+  className="inline-block rounded-full bg-[#C9993F] px-7 py-3 text-[14px] font-semibold text-[#1C1F17] transition-all duration-200 hover:brightness-110 active:scale-95"
+>
+  {added ? "Added ✓" : `Add ${cityName} To My Trip`}
+</button>
 
   <Link
     to="/cities"

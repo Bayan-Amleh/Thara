@@ -11,12 +11,13 @@ import experience2 from "../../assets/gaza-great-omari-mosque.jpg";
 import experience3 from "../../assets/gaza-qasr-al-basha.jpg";
 import experience4 from "../../assets/gaza-beach.jpg";
 
-function Gaza({ addToCart }) {
+function Gaza({ addToCart,onAddToTrip }) {
   return (
     <CityTemplate
       cityName="Gaza"
       cityId="gaza"
       addToCart={addToCart}
+     onAddToTrip={onAddToTrip}
       arabicName="غزة"
       description="known for its long history, beautiful Mediterranean coast, rich cultural heritage, and traditional Palestinian markets."
       heroImage={hero}

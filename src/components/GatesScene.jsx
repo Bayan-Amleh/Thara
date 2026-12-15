@@ -54,8 +54,8 @@ const doors = [
     id: 6,
     left: 72.6,
     width: 10.8,
-    city: "Bethlehem",
-    link: "/cities/bethlehem",
+    city: "Betlahem",
+    link: "/cities/betlahem",
     label: { x: 50, y: 25 },
     
     keyhole: { x: 51, y: 62 },

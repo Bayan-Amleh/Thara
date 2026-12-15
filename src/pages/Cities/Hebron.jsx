@@ -11,12 +11,13 @@ import oldCity from "../../assets/Hebron-old-city.jpg";
 import glass from "../../assets/Hebron-glass.jpg";
 import pottery from "../../assets/Hebron-pottery.jpg";
 
-function Hebron({ addToCart }) {
+function Hebron({ addToCart,onAddToTrip }) {
   return (
     <CityTemplate
       cityName="Hebron"
       cityId="hebron"
       addToCart={addToCart}
+       onAddToTrip={onAddToTrip}
       arabicName="الخليل"
       description="Discover Hebron, one of Palestine's oldest cities, known for its rich history, traditional markets, beautiful architecture, and handmade crafts."
       heroImage={hero}

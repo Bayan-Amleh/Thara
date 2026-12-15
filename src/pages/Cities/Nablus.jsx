@@ -11,17 +11,15 @@ import experience2 from "../../assets/nablus-mount-gerizim.jpg";
 import experience3 from "../../assets/nablus-jacobs-well.jpg";
 import experience4 from "../../assets/nablus-soap.jpg";
 
-import product1 from "../../assets/nablus-soap.jpg";
-import product2 from "../../assets/nablus-knafeh.jpg";
-import product3 from "../../assets/nablus-olive-oil.jpg";
-import product4 from "../../assets/nablus-embroidery.jpg";
 
-function Nablus({ addToCart }) {
+
+function Nablus({ addToCart,onAddToTrip }) {
   return (
     <CityTemplate
       cityName="Nablus"
       cityId="nablus"
       addToCart={addToCart}
+      onAddToTrip={onAddToTrip}
       arabicName="نابلس"
       description="known for its ancient architecture, rich cultural heritage, traditional markets, and famous Palestinian cuisine."
       heroImage={hero}

@@ -16,7 +16,7 @@ function Bethlehem({ addToCart }) {
   return (
     <CityTemplate
       cityName="Bethlehem"
-      cityId="bethlehem"
+      cityId="betlahem"
       addToCart={addToCart}
       arabicName="بيت لحم"
       description="Betlahem is a historic Palestinian city known for its religious significance, cultural heritage, and beautiful architecture."

@@ -11,12 +11,13 @@ import experience2 from "../../assets/ramallah-dar-zahran.jpg";
 import experience3 from "../../assets/ramallah-ein-qinya.jpg";
 import experience4 from "../../assets/ramallah-mahmoud-darwish.jpg";
 
-function Ramallah({ addToCart }) {
+function Ramallah({ addToCart,onAddToTrip }) {
   return (
     <CityTemplate
       cityName="Ramallah"
       cityId="ramallah"
       addToCart={addToCart}
+       onAddToTrip={onAddToTrip}
       arabicName="رام الله"
       description="known for its vibrant atmosphere, cultural events, beautiful landscapes, and rich Palestinian traditions."
       heroImage={hero}
