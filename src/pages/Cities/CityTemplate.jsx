@@ -321,9 +321,7 @@ function LocalProducts({ products, cityName, addToCart, onAddToTrip }) {
 
 function Footer() {
   return (
-    <footer className="text-center p-7.5 bg-[#1C1F17] text-white">
-      <h2 className="text-[30px] mb-2.5">THARA</h2>
-      <p>Every City Holds a Story</p>
+    <footer>
     </footer>
   );
 }

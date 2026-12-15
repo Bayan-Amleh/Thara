@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 function CartItem({ item, updateQuantity, removeFromCart }) {
   return (
     <div className="flex items-center gap-5 rounded-xl border bg-white p-5">
@@ -62,7 +63,9 @@ export default function Cart({ items, updateQuantity, removeFromCart }) {
           <CartItem key={item.id} item={item} updateQuantity={updateQuantity} removeFromCart={removeFromCart}/>
           ))}
 
-          <a href="#" className="inline-block text-gray-500">← Continue Shopping</a>
+     <Link to="/products" className="inline-block text-gray-500">
+  ← Continue Shopping
+</Link>
         </div>
 
         <OrderSummary subtotal={subtotal} />

@@ -3,6 +3,7 @@ import { useState } from "react";
 function PlanYourTrip( { selectedCities =[]} ) {
 
   const [cities, setCities] = useState(selectedCities);
+  const [submitted, setSubmitted] = useState(false);
   const [interests, setInterests] = useState([]);
   const [budget, setBudget] = useState("");
   const [stay, setStay] = useState("");
@@ -257,63 +258,82 @@ function PlanYourTrip( { selectedCities =[]} ) {
         </section>
 
 
-        {/* details */}
+      
+{/* details */}
 
-        <section className="border border-thara-gold bg-[#FBF7EF] p-6 rounded-2xl mb-6">
+<form
+  onSubmit={(e) => {
+    e.preventDefault();
+    setSubmitted(true);
+  }}
+  className="border border-thara-gold bg-[#FBF7EF] p-6 rounded-2xl mb-6"
+>
+  <h2 className="text-2xl font-heading mb-5">
+    Your details
+  </h2>
 
-          <h2 className="text-2xl font-heading mb-5">
-            Your details
-          </h2>
+  <div className="grid md:grid-cols-2 gap-5">
 
-          <div className="grid md:grid-cols-2 gap-5">
+    <div>
+      <label className="block mb-2">Full Name</label>
+      <input
+        type="text"
+        required
+        placeholder="Your full name"
+        className="w-full border border-thara-gold rounded-lg p-3 bg-white"
+      />
+    </div>
 
-            <div>
-              <label className="block mb-2">Full Name</label>
-              <input
-                type="text"
-                placeholder="Your full name"
-                className="w-full border border-thara-gold rounded-lg p-3 bg-white"
-              />
-            </div>
+    <div>
+      <label className="block mb-2">Email</label>
+      <input
+        type="email"
+        required
+        placeholder="name@example.com"
+        className="w-full border border-thara-gold rounded-lg p-3 bg-white"
+      />
+    </div>
 
-            <div>
-              <label className="block mb-2">Email</label>
-              <input
-                type="email"
-                placeholder="name@example.com"
-                className="w-full border border-thara-gold rounded-lg p-3 bg-white"
-              />
-            </div>
+    <div className="md:col-span-2">
+      <label className="block mb-2">Phone</label>
+      <input
+        type="tel"
+        required
+        placeholder="Your phone number"
+        className="w-full border border-thara-gold rounded-lg p-3 bg-white"
+      />
+    </div>
 
-            <div className="md:col-span-2">
-              <label className="block mb-2">Phone</label>
-              <input
-                type="tel"
-                placeholder="Your phone number"
-                className="w-full border border-thara-gold rounded-lg p-3 bg-white"
-              />
-            </div>
+    <div className="md:col-span-2">
+      <label className="block mb-2">Special Requests</label>
+      <textarea
+        rows="4"
+        placeholder="Write your requests here..."
+        className="w-full border border-thara-gold rounded-lg p-3 bg-white"
+      ></textarea>
+    </div>
 
-            <div className="md:col-span-2">
-              <label className="block mb-2">Special Requests</label>
-              <textarea
-                rows="4"
-                placeholder="Write your requests here..."
-                className="w-full border border-thara-gold rounded-lg p-3 bg-white"
-              ></textarea>
-            </div>
+  </div>
 
-          </div>
+  <button
+    type="submit"
+    className="mt-6 bg-thara-green text-white px-8 py-3 rounded-xl hover:bg-thara-bg transition"
+  >
+    Send Message
+  </button>
 
-          <button
-            type="button"
-            onClick={resetPage}
-            className="mt-6 bg-thara-green text-white px-8 py-3 rounded-xl hover:bg-thara-bg transition"
-          >
-            Send Message
-           </button>  
+  {submitted && (
+    <div className="mt-5 bg-thara-green text-white p-4 rounded-xl text-center">
+      <p className="font-semibold">
+        ✓ Trip Request Submitted!
+      </p>
+      <p className="text-sm mt-1">
+        Your trip request has been received successfully.
+      </p>
+    </div>
+  )}
+</form>
 
-        </section>
       </main>
 
     </div>
